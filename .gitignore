@@ -1,0 +1,15 @@
+# Segredos
+.env
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dados locais (baixados/gerados pelos scripts)
+data/*
+!data/.gitkeep
+
+# Power BI / Excel temporários
+~$*
