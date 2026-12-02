@@ -312,4 +312,47 @@ Total da bronze ≈ 105 MB (≈ 21% do limite de 500 MB do plano gratuito).
 
 - Consultas: [`sql/99_checks/05_perfil_cvm.sql`](../sql/99_checks/05_perfil_cvm.sql)
 
-**Pendente:** executar o perfil.
+**Padrões da taxa (2026, 30 mais frequentes):** texto livre, sem padrão único. Exemplos:
+
+| taxa_juros | ocorrências |
+|---|---|
+| 8.00% a.a. + IPCA | 585 |
+| 10.00% a.a. + IPCA | 279 |
+| 100% CDI + 5% a.a. | 245 |
+| Atualização Monetária: Mensal, de acordo com a var... | 211 |
+| CDI + 4,0000% a.a. | 199 |
+| IPCA + 12,6825% | 140 |
+| IPCA + 13.000 % a.a. | 129 |
+| 0.000 % a.a. (Pré) | 128 |
+| 100% do DI + 6,00% a.a. | 115 |
+| 11,00% a.a. | 115 |
+| 8,00% a.a. + IGP-M | 110 |
+| 3.50% a.a. + CDI | 108 |
+
+Variações encontradas: indexador antes ou depois do spread; vírgula ou ponto decimal; `CDI` ou `DI`; percentual do CDI (`100% CDI`) junto com spread; taxas prefixadas sem indexador; texto descritivo longo. Regras de extração definidas para a silver:
+1. **Indexador:** IPCA, CDI (inclui "DI"), IGP-M, INCC, TR; sem indexador e com taxa → PRE; demais → OUTRO.
+2. **Percentual do CDI:** número antes de `% CDI`/`% do DI`; se CDI sem percentual, 100%.
+3. **Spread:** primeiro número seguido de `%` depois de remover o percentual do CDI; vírgula convertida em ponto.
+
+**Classe × situação (2026):**
+
+| classe | situação | ocorrências |
+|---|---|---|
+| Sênior | Adimplente | 33.760 |
+| Subordinada | Adimplente | 6.491 |
+| Sênior | Em atraso | 2.357 |
+| Mezanino | Adimplente | 1.836 |
+| Subordinada | Em atraso | 781 |
+| Mezanino | Em atraso | 54 |
+
+≈ 7% das séries-mês em atraso em 2026 (3.192 de 45.279); proporcionalmente mais atraso na subordinada (10,7%) que na sênior (6,5%), como esperado pela estrutura de subordinação.
+
+**Natureza do lastro (out/2026, R$ bi):**
+
+| incorporação | aquisição de imóveis | aluguéis | loteamento | multipropriedade | home equity | outros |
+|---|---|---|---|---|---|---|
+| 9,55 | 36,48 | 7,69 | 0,10 | 0,00 | 3,45 | 4,94 |
+
+Aquisição de imóveis concentra ~59% do lastro informado; incorporação imobiliária, segmento mais próximo de uma incorporadora, ~15%.
+
+**Pendente:** confirmar a chave única da tabela `classe` (bloco 1).
