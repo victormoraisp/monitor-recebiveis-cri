@@ -11,8 +11,9 @@
 | Indicador | Código SGS | Periodicidade | Validação |
 |---|---|---|---|
 | IPCA (var. % mensal) | 433 | Mensal | ✅ documentação oficial |
-| CDI (% a.d.) | 12 | Diária | ⚠️ valores idênticos à Selic — em investigação |
-| Selic (% a.d.) | 11 | Diária | ✅ página oficial (`dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic`) |
+| CDI (% a.d.) | 12 | Diária | ✅ idêntico à Selic efetiva (comportamento esperado); validação final contra a Selic meta |
+| Selic efetiva/over (% a.d.) | 11 | Diária | ✅ página oficial (`dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic`) |
+| Selic meta Copom (% a.a.) | 432 | Diária | ⏳ primeira carga |
 | INCC-M (var. % mensal) | 192 | Mensal | ✅ valores mensais coerentes na primeira carga |
 
 - **Período carregado:** a partir de 01/01/2019 (mesmo início dos Informes de CRI da CVM).

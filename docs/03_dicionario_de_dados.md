@@ -23,7 +23,7 @@ Respostas brutas da API SGS do Banco Central. Uma linha por requisição; tabela
 | Coluna | Tipo | Nulo | Descrição |
 |---|---|---|---|
 | `id` | bigint (identity) | não | Identificador da requisição |
-| `codigo_serie` | integer | não | Código SGS (433, 12, 11, 192) |
+| `codigo_serie` | integer | não | Código SGS (433, 12, 11, 432, 192) |
 | `nome_serie` | text | não | Nome descritivo da série |
 | `data_inicial` | date | não | Início do filtro enviado à API |
 | `data_final` | date | não | Fim do filtro enviado à API |
@@ -40,10 +40,10 @@ Cadastro das séries do Banco Central usadas no projeto.
 | Coluna | Tipo | Descrição |
 |---|---|---|
 | `codigo_serie` | integer (PK) | Código SGS |
-| `indicador` | text (único) | IPCA, CDI, SELIC, INCC-M |
+| `indicador` | text (único) | IPCA, CDI, SELIC (efetiva), SELIC_META, INCC-M |
 | `descricao` | text | Nome completo |
 | `periodicidade` | text | `diaria` ou `mensal` |
-| `unidade` | text | `% a.d.` ou `% a.m.` |
+| `unidade` | text | `% a.d.`, `% a.m.` ou `% a.a.` |
 
 ## silver.indicadores
 

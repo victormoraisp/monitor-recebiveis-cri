@@ -37,7 +37,9 @@ group by 1
 order by 1 desc
 limit 6;
 
--- 4) Investigação: diferença CDI x Selic por ano
+-- 4) Investigação: diferença CDI x Selic efetiva por ano
+--    Resultado em 01/12/2026: 0 dias com diferença em todos os anos (2019-2026).
+--    Conclusão: CDI e Selic efetiva andam juntos; a regra dos 0,10 p.p. é contra a Selic META.
 select extract(year from c.data)::int                                   as ano,
        count(*)                                                         as dias,
        count(*) filter (where c.valor <> s.valor)                       as dias_com_diferenca,
@@ -45,6 +47,18 @@ select extract(year from c.data)::int                                   as ano,
                 - power(1 + c.valor / 100, 252)) * 100), 3)             as diferenca_media_pp
 from silver.indicadores c
 join silver.indicadores s on s.data = c.data and s.codigo_serie = 11
+where c.codigo_serie = 12
+group by 1
+order by 1;
+
+-- 5) Validação correta: CDI (anualizado) x Selic META, por ano
+--    Esperado: diferença próxima de -0,10 p.p.
+select extract(year from c.data)::int                                   as ano,
+       round(avg((power(1 + c.valor / 100, 252) - 1) * 100), 2)         as cdi_aa,
+       round(avg(m.valor), 2)                                           as selic_meta_aa,
+       round(avg((power(1 + c.valor / 100, 252) - 1) * 100 - m.valor), 3) as diferenca_pp
+from silver.indicadores c
+join silver.indicadores m on m.data = c.data and m.codigo_serie = 432
 where c.codigo_serie = 12
 group by 1
 order by 1;

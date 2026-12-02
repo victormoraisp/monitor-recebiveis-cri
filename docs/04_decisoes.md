@@ -16,3 +16,5 @@
 | D12 | 01/12/2026 | Transformação bronze → silver feita em SQL (função `plpgsql`) | Regra de negócio fica no banco, versionada e reexecutável; demonstra SQL avançado |
 | D13 | 01/12/2026 | Upsert com `distinct on` + `on conflict` | Idempotente: rodar várias vezes não duplica; correções da fonte sobrescrevem o valor |
 | D14 | 01/12/2026 | Função com `search_path = ''` e nomes qualificados | Recomendação de segurança do Supabase para funções |
+| D15 | 01/12/2026 | Inclusão da Selic meta (SGS 432) | A regra de mercado "CDI ≈ Selic − 0,10 p.p." usa a Selic meta; a série 11 é a Selic efetiva, que anda junto com o CDI |
+| D16 | 01/12/2026 | Mudanças em tabelas existentes via script incremental (`02_add_selic_meta.sql`) | Histórico de alterações do banco fica rastreável, como uma migração |

@@ -141,4 +141,21 @@ Valores mais recentes:
 
 **Ponto de atenção:** no mercado, o CDI costuma ficar cerca de 0,10 p.p. abaixo da Selic. Diferença zero em todos os meses pede investigação do histórico completo antes de usar o CDI nos cálculos de captação.
 
-**Pendente:** investigar a diferença CDI × Selic por ano.
+**Investigação CDI × Selic efetiva por ano:**
+
+| ano | dias | dias_com_diferenca | diferenca_media_pp |
+|---|---|---|---|
+| 2019 | 253 | 0 | 0.000 |
+| 2020 | 251 | 0 | 0.000 |
+| 2021 | 251 | 0 | 0.000 |
+| 2022 | 251 | 0 | 0.000 |
+| 2023 | 249 | 0 | 0.000 |
+| 2024 | 253 | 0 | 0.000 |
+| 2025 | 252 | 0 | 0.000 |
+| 2026 | 227 | 0 | 0.000 |
+
+**Conclusão:** o teste estava comparando a série errada. A série 11 é a **Selic efetiva (over)**, que anda junto com o CDI. A diferença de ~0,10 p.p. citada pelo mercado é entre o CDI e a **Selic meta** definida pelo Copom (SGS 432). O código 12 está correto.
+
+**Ação:** inclusão da Selic meta (432) na ingestão e no cadastro (D15), com script incremental [`sql/02_silver/02_add_selic_meta.sql`](../sql/02_silver/02_add_selic_meta.sql).
+
+**Pendente:** carregar a série 432 e validar CDI × Selic meta.

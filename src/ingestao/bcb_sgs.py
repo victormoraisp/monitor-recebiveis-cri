@@ -17,7 +17,8 @@ HEADERS = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 SERIES = {
     433: "IPCA - variação % mensal",
     12: "CDI - % ao dia",
-    11: "Selic - % ao dia",
+    11: "Selic efetiva (over) - % ao dia",
+    432: "Selic meta (Copom) - % ao ano",
     192: "INCC-M - variação % mensal",
 }
 

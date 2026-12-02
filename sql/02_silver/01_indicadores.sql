@@ -18,7 +18,8 @@ create table if not exists silver.series_bcb (
 insert into silver.series_bcb (codigo_serie, indicador, descricao, periodicidade, unidade) values
     (433, 'IPCA',   'Índice Nacional de Preços ao Consumidor Amplo - variação mensal', 'mensal', '% a.m.'),
     (12,  'CDI',    'Taxa DI (CDI) - taxa diária',                                     'diaria', '% a.d.'),
-    (11,  'SELIC',  'Taxa Selic - taxa diária',                                        'diaria', '% a.d.'),
+    (11,  'SELIC',      'Taxa Selic efetiva (over) - taxa diária',                     'diaria', '% a.d.'),
+    (432, 'SELIC_META', 'Meta da taxa Selic definida pelo Copom',                      'diaria', '% a.a.'),
     (192, 'INCC-M', 'Índice Nacional de Custo da Construção - variação mensal',        'mensal', '% a.m.')
 on conflict (codigo_serie) do nothing;
 
