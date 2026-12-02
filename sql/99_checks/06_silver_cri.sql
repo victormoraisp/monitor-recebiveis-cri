@@ -49,3 +49,13 @@ select count(*)                                                            as se
                    / sum(valor_certificados), 1)                           as pct_saldo
 from silver.cri_serie
 where data_referencia = (select max(data_referencia) from silver.cri_serie);
+
+-- 6) Séries com taxa inválida, por saldo (último mês)
+select codigo_certificado, classe, numero_serie, taxa_juros_texto, indexador,
+       percentual_cdi, spread_aa,
+       round(valor_certificados / 1e6, 1)                                  as saldo_mi,
+       round(100.0 * valor_certificados / sum(valor_certificados) over (), 2) as pct_saldo_total
+from silver.cri_serie
+where data_referencia = (select max(data_referencia) from silver.cri_serie)
+order by (not taxa_valida) desc, valor_certificados desc nulls last
+limit 15;

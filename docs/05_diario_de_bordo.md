@@ -489,4 +489,16 @@ Restante (bloco 4): erros de digitação na fonte — `43,41% a.a. + IGP-M`, `IP
 
 Migração: [`sql/02_silver/04_cri_taxa_valida.sql`](../sql/02_silver/04_cri_taxa_valida.sql) · Testado em Postgres local.
 
-**Pendente:** aplicar migração + função, recarregar e medir a cobertura da taxa válida.
+**Aplicação:** `aplicar_sql` (migração + função) e `atualizar_silver cri` → `{'cri_serie': 140674, 'cri_informe': 73501}` em 73,5 s.
+
+**Ocorrência:** a primeira consulta de cobertura foi executada antes do fim da recarga e retornou 0 séries válidas (coluna recém-criada, ainda nula). Repetida após o `[OK]`.
+
+**Cobertura da taxa válida (out/2026):**
+
+| séries | séries com taxa válida | % séries | % saldo |
+|---|---|---|---|
+| 2.690 | 2.610 | 97,0 | 79,0 |
+
+97% das séries, mas só 79% do saldo: as ~80 séries inválidas concentram ~21% do saldo. Investigar se são séries grandes com taxa mal digitada ou saldo fora da realidade.
+
+**Pendente:** listar as séries inválidas por saldo.
