@@ -408,4 +408,11 @@ Testado antes em Postgres local com casos reais de taxa:
 
 Testes de qualidade: [`sql/99_checks/06_silver_cri.sql`](../sql/99_checks/06_silver_cri.sql)
 
-**Pendente:** executar no Supabase e rodar os testes.
+**Execução no Supabase:** aviso de "operação destrutiva" por causa do `truncate` dentro da função; confirmado (afeta só as tabelas silver da CVM, reconstruídas na mesma chamada).
+
+`select silver.atualizar_cri();` → `{"cri_serie": 140674, "cri_informe": 73501}`
+
+- `cri_informe` = 73.501 = total de informes da bronze (sem reenvios).
+- `cri_serie` = 140.674 = chaves distintas (certificado + mês + classe + série + CETIP) apuradas no perfil → 856 linhas repetidas consolidadas.
+
+**Pendente:** testes de qualidade (`sql/99_checks/06_silver_cri.sql`).
