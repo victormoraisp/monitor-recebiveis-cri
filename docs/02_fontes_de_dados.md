@@ -8,14 +8,15 @@
 - **Licença:** ODbL.
 - **Uso no projeto:** correção de parcelas, custo de captações (IPCA+, CDI+) e contexto macro.
 
-| Indicador | Código SGS | Periodicidade |
-|---|---|---|
-| IPCA (var. % mensal) | 433 | Mensal |
-| CDI (% a.d.) | 12 | Diária |
-| Selic (% a.d.) | 11 | Diária |
-| INCC-M (var. % mensal) | 192 | Mensal |
+| Indicador | Código SGS | Periodicidade | Validação |
+|---|---|---|---|
+| IPCA (var. % mensal) | 433 | Mensal | ✅ documentação oficial |
+| CDI (% a.d.) | 12 | Diária | ⏳ primeira carga |
+| Selic (% a.d.) | 11 | Diária | ✅ página oficial (`dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic`) |
+| INCC-M (var. % mensal) | 192 | Mensal | ⏳ primeira carga |
 
-> Códigos a validar na etapa de ingestão.
+- **Período carregado:** a partir de 01/01/2019 (mesmo início dos Informes de CRI da CVM).
+- **Filtro obrigatório:** desde 26/03/2025 a API exige filtro de datas nas séries diárias; o script sempre envia `dataInicial` e `dataFinal`.
 
 Documentação: https://dadosabertos.bcb.gov.br/
 

@@ -10,3 +10,6 @@
 | D6 | 01/12/2026 | Carteira de clientes sintética | Dados reais de carteira não são públicos |
 | D7 | 01/12/2026 | Credenciais somente em `.env` (fora do git) | Segurança; `.env.example` documenta o formato |
 | D8 | 01/12/2026 | Dependências instaladas no Python global, sem ambiente virtual | Escolha do autor para simplificar o ambiente local; `requirements.txt` mantém a lista de pacotes |
+| D9 | 01/12/2026 | Bronze do BCB guarda o JSON inteiro (`jsonb`), append-only | Preserva o dado original para auditoria; reprocessamento da silver sem nova chamada à API |
+| D10 | 01/12/2026 | Falha em uma série não interrompe as demais; tudo vai para `etl_log` | Carga resiliente e rastreável |
+| D11 | 01/12/2026 | Scripts Python executados como módulo (`python -m src.ingestao.bcb_sgs`) | Imports consistentes a partir da raiz do projeto |

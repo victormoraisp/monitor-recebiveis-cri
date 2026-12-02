@@ -23,7 +23,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 | Camada | Objeto | Status |
 |---|---|---|
 | bronze | `etl_log` | ✅ criada |
-| bronze | `bcb_series_raw` | ⏳ |
+| bronze | `bcb_series_raw` | 🔄 script pronto |
 | bronze | `cvm_cri_raw` | ⏳ |
 | bronze | `carteira_contratos_raw`, `carteira_parcelas_raw` | ⏳ |
 | silver | `indicadores`, `cri_informe_mensal`, `contratos`, `parcelas` | ⏳ |

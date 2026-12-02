@@ -48,4 +48,25 @@ Registro cronológico da construção do projeto, com comandos executados, resul
    - Conta do OneDrive desvinculada para evitar novos bloqueios.
 3. Ambiente virtual descartado: dependências instaladas no Python global (ver D8 em [decisões](04_decisoes.md)).
 
-**Pendente:** instalar dependências e testar conexão (`src/test_conexao.py`).
+**Dependências:** instaladas com `python -m pip install -r requirements.txt` (psycopg2-binary 2.9.13 com suporte ao Python 3.14).
+
+**Teste de conexão** (Session pooler): `python src/test_conexao.py`
+
+```
+  schema_name
+0      bronze
+1        gold
+2      silver
+Conexão OK
+```
+
+✅ Passo concluído.
+
+## 01/12/2026 — Passo 4: ingestão do Banco Central (bronze)
+
+- Tabela: [`sql/01_bronze/01_bcb_series_raw.sql`](../sql/01_bronze/01_bcb_series_raw.sql)
+- Script: [`src/ingestao/bcb_sgs.py`](../src/ingestao/bcb_sgs.py)
+- Conferência: [`sql/99_checks/02_bronze_bcb.sql`](../sql/99_checks/02_bronze_bcb.sql)
+- `src/db.py` ganhou a função `registrar_log`, usada por todas as cargas.
+
+**Pendente:** criar a tabela no Supabase e executar a primeira carga.

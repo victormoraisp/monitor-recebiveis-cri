@@ -29,8 +29,8 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 
 - [x] Camadas bronze, silver e gold + log de cargas
 - [x] Estrutura do repositório e documentação
-- [ ] Ambiente Python e conexão com o Supabase
-- [ ] Ingestão: indicadores do Banco Central (SGS)
+- [x] Ambiente Python e conexão com o Supabase
+- [ ] Ingestão: indicadores do Banco Central (SGS) — 🔄 em andamento
 - [ ] Ingestão: Informe Mensal de CRI (CVM)
 - [ ] Geração da carteira sintética
 - [ ] Camada gold: aging, inadimplência por safra, curva de recebimento, painel CRI
@@ -55,7 +55,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 │   ├── transformacao/ # bronze → silver → gold
 │   ├── geracao/       # carteira sintética
 │   ├── modelagem/     # curva de recebimento
-│   ├── db.py          # conexão com o Supabase
+│   ├── db.py          # conexão com o Supabase + registro no etl_log
 │   └── test_conexao.py
 ├── tests/             # testes de qualidade de dados
 ├── notebooks/         # análises exploratórias
