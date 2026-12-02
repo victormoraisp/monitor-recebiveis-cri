@@ -110,4 +110,16 @@ Valores mais recentes:
 - Script: [`sql/02_silver/01_indicadores.sql`](../sql/02_silver/01_indicadores.sql)
 - Testes de qualidade: [`sql/99_checks/03_silver_indicadores.sql`](../sql/99_checks/03_silver_indicadores.sql)
 
-**Pendente:** executar no Supabase e rodar os testes.
+**Ocorrência:** `function silver.atualizar_indicadores() does not exist` — a chamada foi executada antes do script de criação. Solução: rodar o script completo (Ctrl+A → Ctrl+Enter, pois o botão do editor executa apenas o trecho selecionado) e depois a função.
+
+**Carga bronze → silver:** `select silver.atualizar_indicadores();`
+
+```
+| atualizar_indicadores |
+| --------------------- |
+| 4163                  |
+```
+
+4.163 = 94 (IPCA) + 1.987 (CDI) + 1.988 (Selic) + 94 (INCC-M) → nenhum registro perdido na transformação.
+
+**Pendente:** testes de qualidade (`sql/99_checks/03_silver_indicadores.sql`).
