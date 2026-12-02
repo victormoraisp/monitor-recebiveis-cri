@@ -259,4 +259,17 @@ Diferença de exatamente -0,10 p.p. em todos os anos → **código 12 (CDI) vali
 - **Erro em 2026/classe:** um campo de texto livre contém aspas (`"`) sem fechamento, e o leitor de CSV passou a tratar o resto do arquivo como um único texto.
 - **Correção:** se a leitura padrão falhar, o script relê o arquivo tratando aspas como caractere comum (`quoting=QUOTE_NONE`), mantendo a validação de quantidade de colunas (D22). O erro ficou registrado em `bronze.etl_log`.
 
-**Pendente:** recarregar 2026.
+**Recarga de 2026** (`python -m src.ingestao.cvm_cri 2026`):
+
+```
+[OK]   2026 | bronze.cvm_cri_geral       |  22,578 linhas
+[OK]   2026 | bronze.cvm_cri_creditos    |  22,578 linhas
+       inf_mensal_cri_classe_2026.csv: aspas sem fechamento; relendo com quoting=QUOTE_NONE
+[OK]   2026 | bronze.cvm_cri_classe      |  45,279 linhas
+```
+
+Fallback acionado e validado: todas as linhas com a quantidade correta de colunas.
+
+**Total na bronze da CVM:** 73.501 (geral) · 73.501 (creditos) · 141.530 (classe) = **288.532 linhas**.
+
+**Pendente:** conferência no Supabase (`sql/99_checks/04_bronze_cvm.sql`).
