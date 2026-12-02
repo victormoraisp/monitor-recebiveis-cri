@@ -72,8 +72,6 @@ Python · SQL (Postgres/Supabase) · Excel · Power BI
 ## Como executar
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env          # preencha SUPABASE_DB_URL
 python src/test_conexao.py

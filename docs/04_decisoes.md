@@ -9,3 +9,4 @@
 | D5 | 01/12/2026 | Scripts SQL numerados e idempotentes | Banco reconstruível do zero, em ordem, sem erro em reexecução |
 | D6 | 01/12/2026 | Carteira de clientes sintética | Dados reais de carteira não são públicos |
 | D7 | 01/12/2026 | Credenciais somente em `.env` (fora do git) | Segurança; `.env.example` documenta o formato |
+| D8 | 01/12/2026 | Dependências instaladas no Python global, sem ambiente virtual | Escolha do autor para simplificar o ambiente local; `requirements.txt` mantém a lista de pacotes |

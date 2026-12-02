@@ -43,4 +43,9 @@ Registro cronológico da construção do projeto, com comandos executados, resul
 1. `Activate.ps1` bloqueado pela política de execução do PowerShell.
    - Solução: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
-**Pendente:** ativar ambiente virtual, instalar dependências e testar conexão (`src/test_conexao.py`).
+2. Ao atualizar o repositório (`git pull`), o Windows não conseguiu remover a pasta `sql` por estar em uso (sincronização do OneDrive).
+   - Solução: responder `n` ao Git; a atualização foi concluída normalmente.
+   - Conta do OneDrive desvinculada para evitar novos bloqueios.
+3. Ambiente virtual descartado: dependências instaladas no Python global (ver D8 em [decisões](04_decisoes.md)).
+
+**Pendente:** instalar dependências e testar conexão (`src/test_conexao.py`).
