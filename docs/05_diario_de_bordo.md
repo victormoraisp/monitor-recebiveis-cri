@@ -69,4 +69,20 @@ Conexão OK
 - Conferência: [`sql/99_checks/02_bronze_bcb.sql`](../sql/99_checks/02_bronze_bcb.sql)
 - `src/db.py` ganhou a função `registrar_log`, usada por todas as cargas.
 
-**Pendente:** criar a tabela no Supabase e executar a primeira carga.
+**Tabela criada** no SQL Editor: `Success. No rows returned`.
+
+**Ocorrência:** novo bloqueio de pasta no `git pull` (`sql/01_bronze`, em uso pelo VS Code). Solução: responder `n`; atualização concluída.
+
+**Primeira carga:** `python -m src.ingestao.bcb_sgs`
+
+```
+[OK]    433 | IPCA - variação % mensal       |    94 registros
+[OK]     12 | CDI - % ao dia                 |  1987 registros
+[OK]     11 | Selic - % ao dia               |  1988 registros
+[OK]    192 | INCC-M - variação % mensal     |    94 registros
+```
+
+- Séries mensais: 94 meses (jan/2019 a out/2026).
+- CDI com 1 registro a menos que a Selic: diferença de data de divulgação; a silver vai alinhar as datas.
+
+**Pendente:** conferir valores no Supabase (`sql/99_checks/02_bronze_bcb.sql`) e validar os códigos 12 e 192.
