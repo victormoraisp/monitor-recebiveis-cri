@@ -40,3 +40,12 @@ where indexador = 'OUTRO' or spread_aa is null or spread_aa > 40
 group by 1, 2, 3, 4
 order by ocorrencias desc
 limit 20;
+
+-- 5) Cobertura da taxa válida (último mês): % das séries e do saldo
+select count(*)                                                            as series,
+       count(*) filter (where taxa_valida)                                 as series_taxa_valida,
+       round(100.0 * count(*) filter (where taxa_valida) / count(*), 1)    as pct_series,
+       round(100.0 * sum(valor_certificados) filter (where taxa_valida)
+                   / sum(valor_certificados), 1)                           as pct_saldo
+from silver.cri_serie
+where data_referencia = (select max(data_referencia) from silver.cri_serie);

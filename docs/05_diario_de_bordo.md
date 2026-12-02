@@ -465,4 +465,28 @@ Ambos testados em Postgres local com os drivers psycopg 3 e psycopg2.
 
 A recarga da CVM leva ~50 s, acima do tempo de resposta do painel — confirma a causa do erro e a decisão D29.
 
-**Pendente:** repetir os blocos 3 e 4 com as regras revisadas.
+**Testes de qualidade — 2ª rodada (regras D28):**
+
+| indexador | séries | % com spread | spread médio | saldo (R$ bi) |
+|---|---|---|---|---|
+| IPCA | 1.383 | 99,9 | 9,73 | 37,08 |
+| CDI | 829 | 100,0 | 3,58 | 28,63 |
+| IGP-M | 121 | 99,2 | 11,91 | 20,26 |
+| TR | 49 | 100,0 | 8,65 | 6,06 |
+| PRE | 174 | 100,0 | 10,32 | 5,75 |
+| INCC | 43 | 100,0 | 11,49 | 1,24 |
+| NAO_INFORMADO | 53 | 100,0 | 8,32 | 1,15 |
+| OUTRO | 38 | 0,0 | — | 0,15 |
+
+`OUTRO` caiu de R$ 1,30 bi para R$ 0,15 bi (0,1% do saldo).
+
+Restante (bloco 4): erros de digitação na fonte — `43,41% a.a. + IGP-M`, `IPCA + 77,64%`, `103,6709% a.a + IPCA` (provável taxa acumulada ou percentual do indexador digitado como spread), `DI + 150%` / `106 % a.a. + CDI` (percentual do CDI escrito como spread), `PREFIXADO` sem taxa, `58,8483a.a` sem `%`, textos cortados e nulos.
+
+**Decisão (D30):** parar de refinar expressões para casos individuais (retorno decrescente) e criar a coluna `taxa_valida` — indexador reconhecido e spread entre 0 e 30% a.a. Análises de taxa usam só `taxa_valida = true`; o saldo dos demais continua nas análises de volume e inadimplência. Últimos ajustes simples incluídos:
+- `PREFIXADO` → PRE;
+- número seguido de `a.a` sem `%` (`7,9 a.a + IPCA`) → spread;
+- CDI com número ≥ 100 e sem percentual explícito (`DI + 150%`, `106 % a.a. + CDI`) → percentual do CDI, spread 0.
+
+Migração: [`sql/02_silver/04_cri_taxa_valida.sql`](../sql/02_silver/04_cri_taxa_valida.sql) · Testado em Postgres local.
+
+**Pendente:** aplicar migração + função, recarregar e medir a cobertura da taxa válida.

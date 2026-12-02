@@ -102,6 +102,7 @@ Colunas de origem por tabela: ver [`sql/01_bronze/02_cvm_cri.sql`](../sql/01_bro
 | `indexador` | text | IPCA, CDI, IGP-M, INCC, TR, PRE, NAO_INFORMADO (só a taxa, sem indexador) ou OUTRO (não reconhecido) |
 | `percentual_cdi` | numeric | % do CDI (só indexador CDI) |
 | `spread_aa` | numeric | Spread % a.a. sobre o indexador (ou taxa pré) |
+| `taxa_valida` | boolean | Indexador reconhecido e spread entre 0 e 30% a.a.; filtro para análises de taxa |
 | `total_integralizado`, `quantidade_certificados`, `valor_certificados`, `rendimentos`, `amortizacoes`, `rentabilidade` | numeric | Valores da série no mês (`valor_certificados` = saldo) |
 | `qtd_linhas_origem` | integer | Linhas na bronze para a mesma série/mês (> 1 = duplicidade resolvida) |
 
