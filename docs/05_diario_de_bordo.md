@@ -455,4 +455,14 @@ Regras revisadas testadas em Postgres local com os padrões acima (D28).
 
 Ambos testados em Postgres local com os drivers psycopg 3 e psycopg2.
 
-**Pendente:** aplicar `03_cri.sql` e recarregar a silver pelo Python; repetir os blocos 3 e 4.
+**Execução pelo Python:**
+
+```
+[OK]   sql/02_silver/03_cri.sql aplicado
+[OK]   silver.atualizar_indicadores()     | 7055 | 4.2s
+[OK]   silver.atualizar_cri()             | {'cri_serie': 140674, 'cri_informe': 73501} | 50.5s
+```
+
+A recarga da CVM leva ~50 s, acima do tempo de resposta do painel — confirma a causa do erro e a decisão D29.
+
+**Pendente:** repetir os blocos 3 e 4 com as regras revisadas.
