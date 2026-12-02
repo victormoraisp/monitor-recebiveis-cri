@@ -33,7 +33,7 @@ order by codigo_serie, rn;
 -- Resultado obtido em 01/12/2026 (validação dos códigos):
 -- | codigo_serie | data       | valor    |
 -- | 11           | 01/12/2026 | 0.050788 |  Selic  ≈ 13,65% a.a. (252 d.u.)
--- | 12           | 30/11/2026 | 0.050788 |  CDI    = Selic  -> código 12 validado
+-- | 12           | 30/11/2026 | 0.050788 |  CDI    = Selic  -> em investigação (ver 03_silver_indicadores.sql)
 -- | 192          | 01/10/2026 | 0.37     |  INCC-M -> código 192 validado
 -- | 433          | 01/10/2026 | 0.14     |  IPCA
 

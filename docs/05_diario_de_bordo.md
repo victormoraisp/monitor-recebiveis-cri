@@ -122,4 +122,23 @@ Valores mais recentes:
 
 4.163 = 94 (IPCA) + 1.987 (CDI) + 1.988 (Selic) + 94 (INCC-M) → nenhum registro perdido na transformação.
 
-**Pendente:** testes de qualidade (`sql/99_checks/03_silver_indicadores.sql`).
+**Testes de integridade** ([`sql/99_checks/03_silver_indicadores.sql`](../sql/99_checks/03_silver_indicadores.sql)) — todos aprovados:
+
+| duplicados | valores_nulos | mensal_fora_dia_1 | diaria_em_fim_de_semana |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+
+**Consistência CDI × Selic (% a.a., 252 d.u.):**
+
+| mes | cdi_aa | selic_aa | diferenca_pp |
+|---|---|---|---|
+| 2026-11 | 13.65 | 13.65 | 0.000 |
+| 2026-10 | 13.65 | 13.65 | 0.000 |
+| 2026-09 | 13.78 | 13.78 | 0.000 |
+| 2026-08 | 13.94 | 13.94 | 0.000 |
+| 2026-07 | 14.15 | 14.15 | 0.000 |
+| 2026-06 | 14.29 | 14.29 | 0.000 |
+
+**Ponto de atenção:** no mercado, o CDI costuma ficar cerca de 0,10 p.p. abaixo da Selic. Diferença zero em todos os meses pede investigação do histórico completo antes de usar o CDI nos cálculos de captação.
+
+**Pendente:** investigar a diferença CDI × Selic por ano.

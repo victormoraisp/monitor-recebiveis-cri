@@ -36,3 +36,15 @@ where c.codigo_serie = 12
 group by 1
 order by 1 desc
 limit 6;
+
+-- 4) Investigação: diferença CDI x Selic por ano
+select extract(year from c.data)::int                                   as ano,
+       count(*)                                                         as dias,
+       count(*) filter (where c.valor <> s.valor)                       as dias_com_diferenca,
+       round(avg((power(1 + s.valor / 100, 252)
+                - power(1 + c.valor / 100, 252)) * 100), 3)             as diferenca_media_pp
+from silver.indicadores c
+join silver.indicadores s on s.data = c.data and s.codigo_serie = 11
+where c.codigo_serie = 12
+group by 1
+order by 1;
