@@ -45,10 +45,11 @@ from bronze.cvm_cri_classe c;
 
 -- 6) Exemplos de chave repetida com valores diferentes
 with chave as (
-    select codigo_identificacao_certificado, data_referencia, classe, numero_serie, codigo_cetip
-    from bronze.cvm_cri_classe
+    select b.codigo_identificacao_certificado, b.data_referencia, b.classe,
+           b.numero_serie, b.codigo_cetip
+    from bronze.cvm_cri_classe b
     group by 1, 2, 3, 4, 5
-    having count(distinct (to_jsonb(bronze.cvm_cri_classe) - 'id' - 'carregado_em')) > 1
+    having count(distinct (to_jsonb(b) - 'id' - 'carregado_em')) > 1
     limit 3
 )
 select c.codigo_identificacao_certificado, c.data_referencia, c.classe, c.numero_serie,

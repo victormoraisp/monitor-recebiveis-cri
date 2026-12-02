@@ -27,7 +27,8 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 | bronze | `cvm_cri_geral`, `cvm_cri_creditos`, `cvm_cri_classe` | ✅ 288.532 linhas (2024–2026), ~105 MB |
 | bronze | `carteira_contratos_raw`, `carteira_parcelas_raw` | ⏳ |
 | silver | `series_bcb`, `indicadores` + função `atualizar_indicadores()` | ✅ 5 séries, 7.055 linhas, testes aprovados |
-| silver | `cri_informe_mensal`, `contratos`, `parcelas` | ⏳ |
+| silver | `cri_informe`, `cri_serie` + função `atualizar_cri()` | 🔄 script pronto e testado localmente |
+| silver | `contratos`, `parcelas` | ⏳ |
 | gold | `vw_aging_carteira`, `vw_inadimplencia_safra`, `vw_curva_recebimento`, `vw_painel_cri` | ⏳ |
 
 ## Conexão

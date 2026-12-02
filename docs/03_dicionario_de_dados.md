@@ -72,3 +72,37 @@ Recorte do Informe Mensal de CRI da CVM. Todas as colunas de origem em texto (no
 | `carregado_em` | timestamptz | Data e hora da carga |
 
 Colunas de origem por tabela: ver [`sql/01_bronze/02_cvm_cri.sql`](../sql/01_bronze/02_cvm_cri.sql). Significado oficial: dicionário de dados da CVM em https://dados.cvm.gov.br/dataset/securit-doc-inf_mensal_cri
+
+## silver.cri_informe
+
+1 linha por certificado e mês (versão mais recente). Origem: `bronze.cvm_cri_geral` + `bronze.cvm_cri_creditos`.
+
+| Grupo | Colunas | Tipo |
+|---|---|---|
+| Chave | `cnpj_emissora`, `codigo_certificado`, `data_referencia` | text, text, date |
+| Emissão | `versao`, `data_entrega`, `companhia_emissora`, `numero_emissao`, `nome_emissao`, `quantidade_series`, `data_emissao`, `agente_fiduciario` | diversos |
+| Lastro e risco | `tipo_lastro`, `detalhamento_lastro`, `sobrecolateralizacao`, `tipo_retencao_risco`, `agencia_classificadora`, `concentracao` | text |
+| Valores | `patrimonio_liquido`, `parcelas_atraso` | numeric |
+| Natureza do crédito | `creditos_natureza_economica` (total), `creditos_incorporacao_imobiliaria`, `creditos_aquisicao_imoveis`, `creditos_alugueis`, `creditos_loteamento`, `creditos_multipropriedade`, `creditos_home_equity`, `creditos_outros` | numeric (R$) |
+| Aging a vencer | `a_vencer` e faixas `_ate30dias` … `_acima361dias` | numeric (R$) |
+| Aging não pagos | `nao_pagos` e faixas `_ate30dias` … `_acima361dias` | numeric (R$) |
+| Pré-pagamento e concentração | `pre_pagamentos`, `pre_pagamento_lastro`, `duration_carteira`, `maior_devedor`, `cinco_maiores_devedores` | numeric |
+
+## silver.cri_serie
+
+1 linha por série/classe e mês. Origem: `bronze.cvm_cri_classe`.
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `cnpj_emissora`, `codigo_certificado`, `data_referencia`, `classe`, `numero_serie`, `codigo_cetip` | PK | `codigo_cetip` = '' quando ausente |
+| `codigo_isin`, `tipo_oferta`, `pagamento_periodicidade`, `classificacao_risco` | text | Cadastro da série |
+| `data_vencimento` | date | Vencimento da série |
+| `situacao` / `em_atraso` | text / boolean | Adimplente ou em atraso |
+| `taxa_juros_texto` | text | Texto original da CVM |
+| `indexador` | text | IPCA, CDI, IGP-M, INCC, TR, PRE ou OUTRO |
+| `percentual_cdi` | numeric | % do CDI (só indexador CDI) |
+| `spread_aa` | numeric | Spread % a.a. sobre o indexador (ou taxa pré) |
+| `total_integralizado`, `quantidade_certificados`, `valor_certificados`, `rendimentos`, `amortizacoes`, `rentabilidade` | numeric | Valores da série no mês (`valor_certificados` = saldo) |
+| `qtd_linhas_origem` | integer | Linhas na bronze para a mesma série/mês (> 1 = duplicidade resolvida) |
+
+**Carga:** `select silver.atualizar_cri();` · Script: [`sql/02_silver/03_cri.sql`](../sql/02_silver/03_cri.sql)

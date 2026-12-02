@@ -24,3 +24,8 @@
 | D20 | 01/12/2026 | Recarga da CVM por ano (delete + insert na mesma transação) | A CVM atualiza os arquivos semanalmente; recarregar o ano mantém a bronze igual à fonte, sem duplicar |
 | D21 | 01/12/2026 | Bronze da CVM com todas as colunas como texto | Dado preservado como veio; conversão de números, datas e da taxa em texto livre fica na silver |
 | D22 | 01/12/2026 | Leitura dos CSVs da CVM com fallback `quoting=QUOTE_NONE` | Aspas sem fechamento em texto livre quebram a leitura; a CVM não usa aspas como delimitador, e linhas com colunas a mais continuam gerando erro |
+| D23 | 01/12/2026 | `cri_informe`: versão mais recente por certificado e mês | Reenvios substituem o informe anterior |
+| D24 | 01/12/2026 | `cri_serie`: entre linhas repetidas da mesma série/mês, prefere saldo > 0, ISIN válido, maior saldo; registra `qtd_linhas_origem` | Duplicidades são erros de preenchimento (linhas zeradas, ISIN `00000`); regra determinística e auditável |
+| D25 | 01/12/2026 | Silver da CVM com recarga completa (`truncate` + `insert`) | A bronze é recarregada por ano; reconstruir a silver inteira é simples, rápido (~220 mil linhas) e evita sobras |
+| D26 | 01/12/2026 | Taxa decomposta por expressões regulares em SQL, mantendo o texto original | Texto livre sem padrão; regras documentadas e testadas; casos não reconhecidos ficam como `OUTRO` para revisão |
+| D27 | 01/12/2026 | Conversões com `to_num` / `to_dt` que devolvem nulo em vez de erro | Um valor mal digitado não derruba a carga; o teste de qualidade conta as conversões que falharam |

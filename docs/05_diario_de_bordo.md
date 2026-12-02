@@ -363,4 +363,49 @@ Aquisição de imóveis concentra ~59% do lastro informado; incorporação imobi
 
 Nem certificado + mês + classe + série, nem acrescentando o código CETIP, identificam cada linha: sobram 856 linhas repetidas. Investigação: separar duplicatas exatas (linha inteira igual) de linhas com a mesma chave e valores diferentes.
 
-**Pendente:** investigar as duplicidades da `classe`.
+**Investigação das duplicidades:**
+
+| linhas | linhas_distintas | duplicatas_exatas |
+|---|---|---|
+| 141.530 | 141.401 | 129 |
+
+129 cópias exatas; as demais (~727) têm a mesma chave com valores diferentes. Exemplos:
+
+| certificado | mês | série | ISIN | taxa | qtd | valor_certificados |
+|---|---|---|---|---|---|---|
+| 15C0143533 | 2024-01 | 31 | 15C0143533 | Taxa DI + 10,879% | 61 | 3.419.955,41 |
+| 15C0143533 | 2024-01 | 31 | 15C0143533 | Taxa DI + 10,879% | 61 | 0,00 |
+| 15C0143533 | 2024-01 | 31 | 00000 | Taxa DI + 10,808% | 61 | 3.419.955,41 |
+| 15C0143533 | 2024-01 | 31 | 00000 | Taxa DI + 10,808% | 61 | 0,00 |
+| BRAPCSCRIJL8 | 2025-04 | 1 | BRAPCSCRIJL8 | IPCA + 13% | 29.100 | 26.691.882,49 |
+| BRAPCSCRIJL8 | 2025-04 | 1 | BRAPCSCRIJL8 | IPCA + 13% | 11.000 | 0,00 |
+
+**Leitura:** são erros de preenchimento da securitizadora no informe (linhas extras com saldo zerado, ISIN `00000`, taxa digitada de forma divergente), não séries diferentes.
+
+**Regra adotada (D24):** para cada série e mês, manter 1 linha, preferindo nesta ordem: saldo > 0 → ISIN válido (diferente de `00000`) → maior saldo → linha mais recente. A coluna `qtd_linhas_origem` registra quantas linhas existiam, para auditoria.
+
+**Etapa 2 — silver:** [`sql/02_silver/03_cri.sql`](../sql/02_silver/03_cri.sql)
+
+- `silver.to_num` / `silver.to_dt`: conversões seguras (texto inválido vira nulo, sem derrubar a carga).
+- `silver.cri_informe`: 1 linha por certificado e mês (geral + créditos, versão mais recente).
+- `silver.cri_serie`: 1 linha por série e mês, com a taxa decomposta em `indexador`, `percentual_cdi` e `spread_aa`.
+- `silver.atualizar_cri()`: recarga completa a partir da bronze.
+
+Testado antes em Postgres local com casos reais de taxa:
+
+| texto | indexador | % CDI | spread |
+|---|---|---|---|
+| 8.00% a.a. + IPCA | IPCA | | 8.00 |
+| 100% CDI + 5% a.a. | CDI | 100 | 5 |
+| 3.50% a.a. + CDI | CDI | 100 | 3.50 |
+| 100% do DI + 6,00% a.a. | CDI | 100 | 6.00 |
+| 120% do CDI | CDI | 120 | 0 |
+| Taxa DI + 10,879% a. | CDI | 100 | 10.879 |
+| IPCA + 13.000 % a.a. | IPCA | | 13.000 |
+| 11,00% a.a. | PRE | | 11.00 |
+| 8,00% a.a. + IGP-M | IGP-M | | 8.00 |
+| Atualização Monetária: ... | OUTRO | | |
+
+Testes de qualidade: [`sql/99_checks/06_silver_cri.sql`](../sql/99_checks/06_silver_cri.sql)
+
+**Pendente:** executar no Supabase e rodar os testes.
