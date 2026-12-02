@@ -7,6 +7,7 @@ Execução (na raiz do projeto):
     python -m src.ingestao.cvm_cri                 # anos padrão
     python -m src.ingestao.cvm_cri 2025 2026       # anos específicos
 """
+import csv
 import io
 import sys
 import zipfile
@@ -72,10 +73,22 @@ def baixar(ano: int) -> Path:
     return destino
 
 
+def _ler(z: zipfile.ZipFile, nome: str, **opcoes) -> pd.DataFrame:
+    with z.open(nome) as f:
+        return pd.read_csv(io.TextIOWrapper(f, encoding="latin-1"), sep=";", dtype=str,
+                           low_memory=False, **opcoes)
+
+
 def ler_csv(z: zipfile.ZipFile, chave: str, ano: int, colunas: list[str]) -> pd.DataFrame:
     nome = f"inf_mensal_cri_{chave}_{ano}.csv"
-    with z.open(nome) as f:
-        df = pd.read_csv(io.TextIOWrapper(f, encoding="latin-1"), sep=";", dtype=str, low_memory=False)
+    try:
+        df = _ler(z, nome)
+    except pd.errors.ParserError:
+        # Aspas sem fechamento em campos de texto livre (ex.: taxa) quebram a leitura padrão.
+        # A CVM não usa aspas como delimitador: lê as aspas como caractere comum.
+        # Se alguma linha ficar com colunas a mais, a leitura falha (on_bad_lines="error").
+        print(f"       {nome}: aspas sem fechamento; relendo com quoting=QUOTE_NONE")
+        df = _ler(z, nome, quoting=csv.QUOTE_NONE, on_bad_lines="error")
     df = df.reindex(columns=colunas)          # coluna ausente em algum ano vira nula
     df.columns = [c.lower() for c in df.columns]
     df["ano_arquivo"] = ano

@@ -239,4 +239,24 @@ Diferença de exatamente -0,10 p.p. em todos os anos → **código 12 (CDI) vali
 - Ingestão: [`src/ingestao/cvm_cri.py`](../src/ingestao/cvm_cri.py)
 - Conferência: [`sql/99_checks/04_bronze_cvm.sql`](../sql/99_checks/04_bronze_cvm.sql)
 
-**Pendente:** criar as tabelas e executar a carga.
+**Tabelas criadas:** `Success. No rows returned`.
+
+**Primeira carga** (`python -m src.ingestao.cvm_cri`):
+
+```
+[OK]   2024 | bronze.cvm_cri_geral       |  24,232 linhas
+[OK]   2024 | bronze.cvm_cri_creditos    |  24,232 linhas
+[OK]   2024 | bronze.cvm_cri_classe      |  44,323 linhas
+[OK]   2025 | bronze.cvm_cri_geral       |  26,691 linhas
+[OK]   2025 | bronze.cvm_cri_creditos    |  26,691 linhas
+[OK]   2025 | bronze.cvm_cri_classe      |  51,928 linhas
+[OK]   2026 | bronze.cvm_cri_geral       |  22,578 linhas
+[OK]   2026 | bronze.cvm_cri_creditos    |  22,578 linhas
+[ERRO] 2026 | bronze.cvm_cri_classe      | Error tokenizing data. C error: EOF inside string starting at row 29665
+```
+
+- Números de 2025 idênticos à exploração; `geral` e `creditos` com o mesmo total em todos os anos (um registro de cada por informe).
+- **Erro em 2026/classe:** um campo de texto livre contém aspas (`"`) sem fechamento, e o leitor de CSV passou a tratar o resto do arquivo como um único texto.
+- **Correção:** se a leitura padrão falhar, o script relê o arquivo tratando aspas como caractere comum (`quoting=QUOTE_NONE`), mantendo a validação de quantidade de colunas (D22). O erro ficou registrado em `bronze.etl_log`.
+
+**Pendente:** recarregar 2026.

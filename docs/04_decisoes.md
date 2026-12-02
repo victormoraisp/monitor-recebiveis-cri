@@ -23,3 +23,4 @@
 | D19 | 01/12/2026 | Recorte de colunas e anos (2024–2026) | Limite de 500 MB do plano gratuito do Supabase; colunas 0% preenchidas ou fora do escopo ficam de fora |
 | D20 | 01/12/2026 | Recarga da CVM por ano (delete + insert na mesma transação) | A CVM atualiza os arquivos semanalmente; recarregar o ano mantém a bronze igual à fonte, sem duplicar |
 | D21 | 01/12/2026 | Bronze da CVM com todas as colunas como texto | Dado preservado como veio; conversão de números, datas e da taxa em texto livre fica na silver |
+| D22 | 01/12/2026 | Leitura dos CSVs da CVM com fallback `quoting=QUOTE_NONE` | Aspas sem fechamento em texto livre quebram a leitura; a CVM não usa aspas como delimitador, e linhas com colunas a mais continuam gerando erro |
