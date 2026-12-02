@@ -32,7 +32,8 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [x] Ambiente Python e conexão com o Supabase
 - [x] Ingestão: indicadores do Banco Central (SGS)
 - [x] Silver: indicadores tipados e validados (5 séries, 7.055 linhas)
-- [ ] Ingestão: Informe Mensal de CRI (CVM) — 🔄 em andamento
+- [x] Ingestão: Informe Mensal de CRI (CVM) — 288.532 linhas, 2024–2026
+- [ ] Silver: CRIs tipados — 🔄 em andamento
 - [ ] Geração da carteira sintética
 - [ ] Camada gold: aging, inadimplência por safra, curva de recebimento, painel CRI
 - [ ] Modelagem da curva de recebimento (Python)

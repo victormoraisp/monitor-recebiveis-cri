@@ -272,4 +272,44 @@ Fallback acionado e validado: todas as linhas com a quantidade correta de coluna
 
 **Total na bronze da CVM:** 73.501 (geral) · 73.501 (creditos) · 141.530 (classe) = **288.532 linhas**.
 
-**Pendente:** conferência no Supabase (`sql/99_checks/04_bronze_cvm.sql`).
+**Conferência no Supabase** ([`sql/99_checks/04_bronze_cvm.sql`](../sql/99_checks/04_bronze_cvm.sql)):
+
+| arquivo | ano | linhas | certificados | primeira_ref | ultima_ref |
+|---|---|---|---|---|---|
+| classe | 2024 | 44.323 | 2.431 | 2024-01 | 2024-12 |
+| classe | 2025 | 51.928 | 2.575 | 2025-01 | 2025-12 |
+| classe | 2026 | 45.279 | 2.688 | 2026-01 | 2026-10 |
+| creditos | 2024 | 24.232 | 2.431 | 2024-01 | 2024-12 |
+| creditos | 2025 | 26.691 | 2.575 | 2025-01 | 2025-12 |
+| creditos | 2026 | 22.578 | 2.688 | 2026-01 | 2026-10 |
+| geral | 2024 | 24.232 | 2.431 | 2024-01 | 2024-12 |
+| geral | 2025 | 26.691 | 2.575 | 2025-01 | 2025-12 |
+| geral | 2026 | 22.578 | 2.688 | 2026-01 | 2026-10 |
+
+- Mesma quantidade de certificados nos 3 arquivos em cada ano → arquivos consistentes entre si.
+- Mercado em crescimento: 2.431 → 2.575 → 2.688 certificados informados.
+- 2026 disponível até a referência de outubro.
+
+**Reenvios:** 0 certificados com mais de uma versão no mesmo mês, em todos os anos. O arquivo publicado já traz só a última versão de cada informe; a silver mantém a regra de "versão mais recente" como proteção.
+
+**Espaço ocupado:**
+
+| tabela | tamanho |
+|---|---|
+| cvm_cri_classe | 38 MB |
+| cvm_cri_creditos | 35 MB |
+| cvm_cri_geral | 32 MB |
+| bcb_series_raw | 136 kB |
+| etl_log | 32 kB |
+
+Total da bronze ≈ 105 MB (≈ 21% do limite de 500 MB do plano gratuito).
+
+✅ Passo concluído: bronze da CVM carregada e conferida.
+
+## 01/12/2026 — Passo 7: silver da CVM
+
+**Etapa 1 — perfil dos dados:** antes de modelar a silver, verificar a chave da tabela `classe`, os padrões do texto de taxa e o tipo de lastro dos CRIs.
+
+- Consultas: [`sql/99_checks/05_perfil_cvm.sql`](../sql/99_checks/05_perfil_cvm.sql)
+
+**Pendente:** executar o perfil.

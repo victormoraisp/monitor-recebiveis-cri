@@ -24,7 +24,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 |---|---|---|
 | bronze | `etl_log` | ✅ criada |
 | bronze | `bcb_series_raw` | ✅ carregada (4 séries, desde 2019) |
-| bronze | `cvm_cri_geral`, `cvm_cri_creditos`, `cvm_cri_classe` | 🔄 script pronto |
+| bronze | `cvm_cri_geral`, `cvm_cri_creditos`, `cvm_cri_classe` | ✅ 288.532 linhas (2024–2026), ~105 MB |
 | bronze | `carteira_contratos_raw`, `carteira_parcelas_raw` | ⏳ |
 | silver | `series_bcb`, `indicadores` + função `atualizar_indicadores()` | ✅ 5 séries, 7.055 linhas, testes aprovados |
 | silver | `cri_informe_mensal`, `contratos`, `parcelas` | ⏳ |
