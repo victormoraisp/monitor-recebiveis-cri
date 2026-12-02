@@ -42,7 +42,7 @@ Cadastro das séries do Banco Central usadas no projeto.
 | `codigo_serie` | integer (PK) | Código SGS |
 | `indicador` | text (único) | IPCA, CDI, SELIC (efetiva), SELIC_META, INCC-M |
 | `descricao` | text | Nome completo |
-| `periodicidade` | text | `diaria` ou `mensal` |
+| `periodicidade` | text | `diaria` (dias úteis), `diaria_corrida` (inclui fins de semana) ou `mensal` |
 | `unidade` | text | `% a.d.`, `% a.m.` ou `% a.a.` |
 
 ## silver.indicadores

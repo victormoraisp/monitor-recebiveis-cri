@@ -18,3 +18,4 @@
 | D14 | 01/12/2026 | Função com `search_path = ''` e nomes qualificados | Recomendação de segurança do Supabase para funções |
 | D15 | 01/12/2026 | Inclusão da Selic meta (SGS 432) | A regra de mercado "CDI ≈ Selic − 0,10 p.p." usa a Selic meta; a série 11 é a Selic efetiva, que anda junto com o CDI |
 | D16 | 01/12/2026 | Mudanças em tabelas existentes via script incremental (`02_add_selic_meta.sql`) | Histórico de alterações do banco fica rastreável, como uma migração |
+| D17 | 01/12/2026 | Nova periodicidade `diaria_corrida` | A Selic meta (432) é publicada todos os dias, inclusive fins de semana; o teste de "série diária em fim de semana" vale só para séries de dias úteis |

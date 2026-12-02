@@ -13,7 +13,7 @@
 | IPCA (var. % mensal) | 433 | Mensal | ✅ documentação oficial |
 | CDI (% a.d.) | 12 | Diária | ✅ idêntico à Selic efetiva (comportamento esperado); validação final contra a Selic meta |
 | Selic efetiva/over (% a.d.) | 11 | Diária | ✅ página oficial (`dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic`) |
-| Selic meta Copom (% a.a.) | 432 | Diária | ⏳ primeira carga |
+| Selic meta Copom (% a.a.) | 432 | Diária (dias corridos) | ✅ 2.892 registros = dias corridos de 01/01/2019 a 01/12/2026 |
 | INCC-M (var. % mensal) | 192 | Mensal | ✅ valores mensais coerentes na primeira carga |
 
 - **Período carregado:** a partir de 01/01/2019 (mesmo início dos Informes de CRI da CVM).

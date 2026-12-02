@@ -158,4 +158,18 @@ Valores mais recentes:
 
 **Ação:** inclusão da Selic meta (432) na ingestão e no cadastro (D15), com script incremental [`sql/02_silver/02_add_selic_meta.sql`](../sql/02_silver/02_add_selic_meta.sql).
 
-**Pendente:** carregar a série 432 e validar CDI × Selic meta.
+**Segunda carga** (`python -m src.ingestao.bcb_sgs`):
+
+```
+[OK]    433 | IPCA - variação % mensal       |    94 registros
+[OK]     12 | CDI - % ao dia                 |  1987 registros
+[OK]     11 | Selic efetiva (over) - % ao dia |  1988 registros
+[OK]    432 | Selic meta (Copom) - % ao ano  |  2892 registros
+[OK]    192 | INCC-M - variação % mensal     |    94 registros
+```
+
+**Achado:** 2.892 registros na série 432 = todos os dias corridos do período. A Selic meta é publicada também em fins de semana. Solução: periodicidade `diaria_corrida` (D17), incluída no script `02_add_selic_meta.sql` antes da execução.
+
+**Ocorrência:** novo bloqueio de pasta no `git pull` (`sql/02_silver`). Solução: responder `n`.
+
+**Pendente:** executar `02_add_selic_meta.sql`, atualizar a silver e validar CDI × Selic meta.
