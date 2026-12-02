@@ -172,4 +172,18 @@ Valores mais recentes:
 
 **Ocorrência:** novo bloqueio de pasta no `git pull` (`sql/02_silver`). Solução: responder `n`.
 
-**Pendente:** executar `02_add_selic_meta.sql`, atualizar a silver e validar CDI × Selic meta.
+**Ocorrência:** a primeira execução de `atualizar_indicadores()` retornou 4.163 (sem a 432), porque a migração ainda não havia sido aplicada e a função só processa séries cadastradas em `series_bcb`. Nenhum dado perdido nem duplicado.
+
+**Migração aplicada** (`02_add_selic_meta.sql`):
+
+| codigo_serie | indicador | periodicidade | unidade |
+|---|---|---|---|
+| 11 | SELIC | diaria | % a.d. |
+| 12 | CDI | diaria | % a.d. |
+| 192 | INCC-M | mensal | % a.m. |
+| 432 | SELIC_META | diaria_corrida | % a.a. |
+| 433 | IPCA | mensal | % a.m. |
+
+**Silver atualizada:** `select silver.atualizar_indicadores();` → **7.055** (4.163 + 2.892).
+
+**Pendente:** validar CDI × Selic meta e reexecutar os testes de integridade.
