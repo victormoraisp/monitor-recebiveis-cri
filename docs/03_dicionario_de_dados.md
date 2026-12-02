@@ -60,3 +60,15 @@ Uma linha por série e data, tipada e sem duplicidade.
 **Carga:** `select silver.atualizar_indicadores();` — upsert a partir da bronze; em caso de dados repetidos, vale o snapshot mais recente.
 
 Script: [`sql/02_silver/01_indicadores.sql`](../sql/02_silver/01_indicadores.sql)
+
+## bronze.cvm_cri_geral / cvm_cri_creditos / cvm_cri_classe
+
+Recorte do Informe Mensal de CRI da CVM. Todas as colunas de origem em texto (nome em minúsculas, igual ao CSV), mais:
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `id` | bigint (identity) | Identificador da linha |
+| `ano_arquivo` | integer | Ano do zip de origem (chave da recarga) |
+| `carregado_em` | timestamptz | Data e hora da carga |
+
+Colunas de origem por tabela: ver [`sql/01_bronze/02_cvm_cri.sql`](../sql/01_bronze/02_cvm_cri.sql). Significado oficial: dicionário de dados da CVM em https://dados.cvm.gov.br/dataset/securit-doc-inf_mensal_cri

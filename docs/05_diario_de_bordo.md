@@ -211,4 +211,32 @@ Diferença de exatamente -0,10 p.p. em todos os anos → **código 12 (CDI) vali
 
 - Script: [`src/ingestao/explorar_cvm_cri.py`](../src/ingestao/explorar_cvm_cri.py)
 
-**Pendente:** executar a exploração com o ano de 2025.
+**Resultado da exploração (zip de 2025, 5,8 MB):** 11 arquivos CSV, separador `;`, codificação latin-1.
+
+| Arquivo | Linhas | Colunas | Observação |
+|---|---|---|---|
+| `geral` | 26.691 | 44 | Identificação da emissão, securitizadora, lastro |
+| `creditos` | 26.691 | 51 | Tipo de crédito, aging a vencer/não pagos, pré-pagamento, concentração |
+| `classe` | 51.928 | 28 | Séries (sênior/subordinada), taxa, situação, saldo |
+| `ativo_passivo` | 26.691 | 65 | Balanço do patrimônio separado; vários blocos vazios |
+| `fluxo_caixa` | 26.691 | 21 | Recebimentos e pagamentos por classe |
+| `desembolso` | 26.691 | 22 | Prazos de pagamento de despesas e investidores |
+| `derivativos` | 26.691 | 20 | Quase tudo zerado |
+| `cedente_devedor` | 39.073 | 7 | Percentual por cedente/devedor |
+| `carteira` | 26.691 | 29 | **0% preenchido** em todas as colunas de valor |
+| `carteira_modificacao` | 0 | 7 | Vazio |
+| `responsavel` | 0 | 6 | Vazio |
+
+**Achados:**
+- Chave de cada informe: `CNPJ_Emissora` + `Codigo_Identificacao_Certificado` + `Data_Referencia` + `Versao`. A coluna `Versao` indica reenvios: a silver deve ficar só com a versão mais recente.
+- O arquivo `carteira` parecia o natural para aging, mas está vazio; o aging está em `creditos` (`A_Vencer_*` e `Nao_Pagos_*`).
+- `creditos` separa o lastro por natureza (incorporação imobiliária, aquisição de imóveis, aluguéis, loteamento), o que permite filtrar CRIs parecidos com a carteira de uma incorporadora.
+- `classe` traz a taxa em texto livre (`IGP-M + 8,5%`); será preciso extrair indexador e spread na silver.
+
+**Etapa 2 — bronze:** 3 arquivos (`geral`, `creditos`, `classe`), anos 2024 a 2026, colunas selecionadas (D18–D21).
+
+- Tabelas: [`sql/01_bronze/02_cvm_cri.sql`](../sql/01_bronze/02_cvm_cri.sql)
+- Ingestão: [`src/ingestao/cvm_cri.py`](../src/ingestao/cvm_cri.py)
+- Conferência: [`sql/99_checks/04_bronze_cvm.sql`](../sql/99_checks/04_bronze_cvm.sql)
+
+**Pendente:** criar as tabelas e executar a carga.

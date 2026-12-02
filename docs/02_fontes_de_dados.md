@@ -28,6 +28,8 @@ Documentação: https://dadosabertos.bcb.gov.br/
 - **Atualização:** semanal.
 - **Dicionário de dados:** disponível na página do conjunto.
 - **Licença:** ODbL.
+- **Formato:** cada zip anual traz 11 CSVs (`;`, latin-1). O projeto usa `geral`, `creditos` e `classe`.
+- **Chave do informe:** `CNPJ_Emissora` + `Codigo_Identificacao_Certificado` + `Data_Referencia` + `Versao` (reenvios geram nova versão).
 - **Uso no projeto:** painel de CRIs do mercado (saldo, inadimplência, pré-pagamento por emissão).
 
 Página: https://dados.cvm.gov.br/dataset/securit-doc-inf_mensal_cri
