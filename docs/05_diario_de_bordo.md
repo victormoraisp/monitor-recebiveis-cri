@@ -524,4 +524,18 @@ Outro caso: `97,5% + DI` é **97,5% do CDI**, não spread de 97,5 — o padrão 
 
 Testado em Postgres local com os casos acima.
 
-**Pendente:** reaplicar a função, recarregar e medir de novo a cobertura por classe.
+**Aplicação:** `aplicar_sql 03_cri.sql` + `atualizar_silver cri` → 140.674 séries / 73.501 informes em 73,6 s.
+
+**Cobertura e spread por classe (out/2026):**
+
+| classe | séries | % séries válidas | % saldo válido | mediana spread IPCA+ | mediana spread CDI+ | saldo (R$ bi) |
+|---|---|---|---|---|---|---|
+| Sênior | 2.094 | 98,6 | 99,2 | 9,50 | 3,50 | 71,63 |
+| Subordinada | 476 | 97,9 | 99,8 | 10,50 | 4,50 | 27,90 |
+| Mezanino | 120 | 97,5 | 100,0 | 12,00 | 4,90 | 0,81 |
+
+- Cobertura acima de 99% do saldo em todas as classes (antes: 79%).
+- Escada de risco coerente: o spread mediano sobe de Sênior → Subordinada → Mezanino, tanto em IPCA quanto em CDI.
+- Referência de mercado para comparar captações: **CRI sênior ≈ IPCA + 9,5% a.a. ou CDI + 3,5% a.a.** (mediana, out/2026).
+
+✅ Passo concluído: silver da CVM validada.

@@ -33,7 +33,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [x] Ingestão: indicadores do Banco Central (SGS)
 - [x] Silver: indicadores tipados e validados (5 séries, 7.055 linhas)
 - [x] Ingestão: Informe Mensal de CRI (CVM) — 288.532 linhas, 2024–2026
-- [ ] Silver: CRIs tipados — 🔄 em andamento
+- [x] Silver: CRIs tipados, deduplicados e com taxa decomposta (>99% do saldo)
 - [ ] Geração da carteira sintética
 - [ ] Camada gold: aging, inadimplência por safra, curva de recebimento, painel CRI
 - [ ] Modelagem da curva de recebimento (Python)
