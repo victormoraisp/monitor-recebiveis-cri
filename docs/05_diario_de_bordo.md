@@ -447,4 +447,12 @@ Casos não resolvidos (amostra) e ajuste aplicado:
 
 Regras revisadas testadas em Postgres local com os padrões acima (D28).
 
-**Pendente:** reaplicar `03_cri.sql`, recarregar e repetir os blocos 3 e 4.
+**Ocorrência:** ao reaplicar e recarregar pelo SQL Editor, o painel retornou `Unable to reach the server`. Verificação posterior: `silver.cri_serie` sem nenhum `NAO_INFORMADO` e `atualizado_em` da carga anterior → a nova versão não chegou a ser gravada/executada (transação desfeita, dados intactos).
+
+**Solução (D29):** executar scripts e recargas pelo Python, sem depender do limite de tempo do painel:
+- [`src/transformacao/aplicar_sql.py`](../src/transformacao/aplicar_sql.py): aplica um arquivo `.sql` (DDL, funções, migrações).
+- [`src/transformacao/atualizar_silver.py`](../src/transformacao/atualizar_silver.py): chama `atualizar_indicadores()` e `atualizar_cri()`, mede o tempo e grava no `etl_log`.
+
+Ambos testados em Postgres local com os drivers psycopg 3 e psycopg2.
+
+**Pendente:** aplicar `03_cri.sql` e recarregar a silver pelo Python; repetir os blocos 3 e 4.

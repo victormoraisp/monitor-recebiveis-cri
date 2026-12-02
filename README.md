@@ -54,7 +54,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 │   └── 99_checks/     # consultas de verificação
 ├── src/
 │   ├── ingestao/      # extração das fontes → bronze
-│   ├── transformacao/ # bronze → silver → gold
+│   ├── transformacao/ # aplicar_sql.py, atualizar_silver.py
 │   ├── geracao/       # carteira sintética
 │   ├── modelagem/     # curva de recebimento
 │   ├── db.py          # conexão com o Supabase + registro no etl_log
@@ -79,7 +79,13 @@ copy .env.example .env          # preencha SUPABASE_DB_URL
 python src/test_conexao.py
 ```
 
-Os scripts da pasta `sql/` são executados em ordem numérica no SQL Editor do Supabase.
+Os scripts da pasta `sql/` são executados em ordem numérica (SQL Editor do Supabase ou `python -m src.transformacao.aplicar_sql <arquivo>`).
+
+```powershell
+python -m src.ingestao.bcb_sgs            # bronze: Banco Central
+python -m src.ingestao.cvm_cri            # bronze: CVM (2024-2026)
+python -m src.transformacao.atualizar_silver   # bronze -> silver
+```
 
 ## Segurança
 
