@@ -2,7 +2,7 @@
 
 Projeto de dados que simula a rotina de uma área de **Operações Financeiras** de uma incorporadora: monitoramento da carteira de recebíveis, inadimplência, curva de recebimento, comparação de estruturas de captação e acompanhamento de CRIs do mercado.
 
-> 🚧 Em construção.
+> 🚧 Em construção — acompanhe no [diário de bordo](docs/05_diario_de_bordo.md).
 
 ## Arquitetura
 
@@ -11,20 +11,59 @@ Fontes                     Supabase (Postgres)                    Consumo
 ──────────────             ─────────────────────────────────      ─────────────
 API SGS (BCB)   ─┐         bronze  → dados brutos                 Power BI
 CVM – CRI       ─┼─ Python silver  → dados tipados e tratados  →  Excel
-Carteira sint.  ─┘         gold    → dados para análise
+Carteira sint.  ─┘         gold    → dados para análise           Relatório
 ```
 
-| Camada | Conteúdo |
+## Documentação
+
+| Documento | Conteúdo |
 |---|---|
-| **bronze** | Dados como recebidos da fonte + `etl_log` (rastreabilidade das cargas) |
-| **silver** | Tipos corretos, datas padronizadas, deduplicação, chaves |
-| **gold** | Views analíticas: aging, inadimplência por safra, curva de recebimento, painel de CRIs |
+| [Visão geral](docs/00_visao_geral.md) | Contexto, escopo e relação vaga × entregas |
+| [Arquitetura](docs/01_arquitetura.md) | Camadas, tabelas previstas, conexão e organização do SQL |
+| [Fontes de dados](docs/02_fontes_de_dados.md) | BCB (SGS), CVM (CRI) e carteira sintética |
+| [Dicionário de dados](docs/03_dicionario_de_dados.md) | Colunas e tipos de cada tabela |
+| [Decisões](docs/04_decisoes.md) | Escolhas técnicas e motivos |
+| [Diário de bordo](docs/05_diario_de_bordo.md) | Passo a passo, consultas executadas e problemas resolvidos |
 
-## Fontes de dados
+## Roadmap
 
-- **Banco Central – API SGS**: IPCA, CDI, Selic, INCC.
-- **CVM – Dados Abertos**: Informe Mensal de CRI das securitizadoras.
-- **Carteira sintética**: contratos e parcelas de clientes fictícios gerados em Python.
+- [x] Camadas bronze, silver e gold + log de cargas
+- [x] Estrutura do repositório e documentação
+- [ ] Ambiente Python e conexão com o Supabase
+- [ ] Ingestão: indicadores do Banco Central (SGS)
+- [ ] Ingestão: Informe Mensal de CRI (CVM)
+- [ ] Geração da carteira sintética
+- [ ] Camada gold: aging, inadimplência por safra, curva de recebimento, painel CRI
+- [ ] Modelagem da curva de recebimento (Python)
+- [ ] Comparação de captações (Excel)
+- [ ] Painéis Power BI (carteira e CRIs)
+- [ ] Testes de qualidade e automação
+- [ ] Relatório de achados
+
+## Estrutura
+
+```
+├── docs/              # documentação do projeto
+├── sql/
+│   ├── 00_setup/      # schemas e tabelas de controle
+│   ├── 01_bronze/     # tabelas brutas
+│   ├── 02_silver/     # tabelas tratadas
+│   ├── 03_gold/       # views analíticas
+│   └── 99_checks/     # consultas de verificação
+├── src/
+│   ├── ingestao/      # extração das fontes → bronze
+│   ├── transformacao/ # bronze → silver → gold
+│   ├── geracao/       # carteira sintética
+│   ├── modelagem/     # curva de recebimento
+│   ├── db.py          # conexão com o Supabase
+│   └── test_conexao.py
+├── tests/             # testes de qualidade de dados
+├── notebooks/         # análises exploratórias
+├── excel/             # comparação de captações
+├── powerbi/           # arquivos .pbix
+├── relatorios/        # relatório de achados
+└── data/              # arquivos locais (ignorado no git)
+```
 
 ## Stack
 
@@ -32,26 +71,17 @@ Python · SQL (Postgres/Supabase) · Excel · Power BI
 
 ## Como executar
 
-```bash
+```powershell
 python -m venv .venv
-.venv\Scripts\activate          # Windows
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env          # preencha SUPABASE_DB_URL
 python src/test_conexao.py
 ```
 
-Os scripts SQL da pasta `sql/` devem ser executados em ordem no SQL Editor do Supabase.
+Os scripts da pasta `sql/` são executados em ordem numérica no SQL Editor do Supabase.
 
 ## Segurança
 
 - Credenciais apenas no `.env` (fora do versionamento).
 - RLS ativo em todas as tabelas: nada fica exposto pela API pública do Supabase.
-
-## Estrutura
-
-```
-├── sql/          # DDL e views (versionamento do banco)
-├── src/          # ETL e modelagem em Python
-├── notebooks/    # análises exploratórias
-└── data/         # arquivos locais (ignorado no git)
-```

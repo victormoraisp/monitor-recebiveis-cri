@@ -1,0 +1,48 @@
+# Arquitetura
+
+## Fluxo de dados
+
+```
+Fontes                     Supabase (Postgres)                    Consumo
+──────────────             ─────────────────────────────────      ─────────────
+API SGS (BCB)   ─┐         bronze  → dados brutos                 Power BI
+CVM – CRI       ─┼─ Python silver  → dados tipados e tratados  →  Excel
+Carteira sint.  ─┘         gold    → dados para análise           Relatório
+```
+
+## Camadas (medalhão)
+
+| Camada | Regra | Exemplo |
+|---|---|---|
+| **bronze** | Dado exatamente como veio da fonte, com data de carga e origem. Nada é alterado. | `bronze.bcb_series_raw` (JSON da API) |
+| **silver** | Tipos corretos, datas padronizadas, deduplicação, chaves e validações. | `silver.indicadores` |
+| **gold** | Tabelas e views prontas para análise, com regras de negócio aplicadas. | `gold.vw_aging_carteira` |
+
+## Tabelas previstas
+
+| Camada | Objeto | Status |
+|---|---|---|
+| bronze | `etl_log` | ✅ criada |
+| bronze | `bcb_series_raw` | ⏳ |
+| bronze | `cvm_cri_raw` | ⏳ |
+| bronze | `carteira_contratos_raw`, `carteira_parcelas_raw` | ⏳ |
+| silver | `indicadores`, `cri_informe_mensal`, `contratos`, `parcelas` | ⏳ |
+| gold | `vw_aging_carteira`, `vw_inadimplencia_safra`, `vw_curva_recebimento`, `vw_painel_cri` | ⏳ |
+
+## Conexão
+
+- Python e Power BI conectam direto no Postgres via **Session pooler** do Supabase (compatível com IPv4).
+- A API REST pública do Supabase não é usada pelo projeto.
+
+## Organização dos scripts SQL
+
+Scripts numerados e idempotentes (`if not exists`), executados em ordem:
+
+```
+sql/
+├── 00_setup/    # schemas, tabelas de controle
+├── 01_bronze/   # tabelas brutas
+├── 02_silver/   # tabelas tratadas
+├── 03_gold/     # views analíticas
+└── 99_checks/   # consultas de verificação e qualidade
+```
