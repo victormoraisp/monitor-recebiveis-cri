@@ -501,4 +501,27 @@ Migração: [`sql/02_silver/04_cri_taxa_valida.sql`](../sql/02_silver/04_cri_tax
 
 97% das séries, mas só 79% do saldo: as ~80 séries inválidas concentram ~21% do saldo. Investigar se são séries grandes com taxa mal digitada ou saldo fora da realidade.
 
-**Pendente:** listar as séries inválidas por saldo.
+**Séries inválidas por saldo (out/2026, 15 maiores):**
+
+| certificado | classe | taxa (texto) | spread lido | saldo (R$ mi) | % do saldo total |
+|---|---|---|---|---|---|
+| BRBSCSCRI7Y4 | Subordinada | IGP-M + 77.504 % a.a | 77,50 | 4.463,2 | 4,45 |
+| BRBSCSCRI6T6 | Subordinada | 44,81% a.a. + IGP-M | 44,81 | 2.241,7 | 2,23 |
+| BRBSCSCRI5G5 | Subordinada | 42,14% a.a. + IGP-M | 42,14 | 1.956,0 | 1,95 |
+| BRBSCSCRI5L5 | Subordinada | 45,59% a.a. + IGP-M | 45,59 | 1.548,4 | 1,54 |
+| BRBSCSCRI715 | Subordinada | 51,11% a.a. + IGP-M | 51,11 | 1.277,4 | 1,27 |
+| … (mais 9 séries subordinadas da mesma emissora, 32% a 54% + IGP-M ou pré) | | | | | |
+| BRIMWLCRIJ76 | Sênior | 97,5% + DI | 97,5 | 527,3 | 0,53 |
+
+**Correção de premissa:** na 2ª rodada classifiquei spreads acima de 40% como erro de digitação. A lista mostra outra coisa: quase todo o saldo "inválido" está em **séries subordinadas de uma mesma securitizadora** (prefixo `BRBSCS`), com IGP-M + 32% a 77% ou pré de 52%. Taxas assim são compatíveis com classes subordinadas/residuais, normalmente retidas pelo originador e remuneradas pelo excesso de spread da carteira — não são erro de preenchimento. O corte de 30% estava excluindo dado legítimo.
+
+Outro caso: `97,5% + DI` é **97,5% do CDI**, não spread de 97,5 — o padrão `N% + DI` não era reconhecido.
+
+**Ajustes (D31):**
+- percentual do CDI aceita `+` entre o `%` e o DI (`97,5% + DI` → 97,5% do CDI; `100% + DI + 5,0%` → 100% + 5,0);
+- `taxa_valida` passa a significar "taxa lida corretamente": indexador reconhecido e spread entre 0 e **100**% a.a. Valores acima de 100 (ex.: `103,67% a.a + IPCA`) continuam inválidos;
+- análises de **taxa de mercado** usam a classe **Sênior**; subordinadas aparecem separadas.
+
+Testado em Postgres local com os casos acima.
+
+**Pendente:** reaplicar a função, recarregar e medir de novo a cobertura por classe.

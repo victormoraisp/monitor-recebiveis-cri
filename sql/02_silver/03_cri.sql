@@ -104,7 +104,7 @@ create table if not exists silver.cri_serie (
     indexador                text,                      -- IPCA | CDI | IGP-M | INCC | TR | PRE | NAO_INFORMADO | OUTRO
     percentual_cdi           numeric,                   -- só para CDI (ex.: 100)
     spread_aa                numeric,                   -- % a.a. sobre o indexador (ou taxa pré)
-    taxa_valida              boolean,                   -- indexador reconhecido e spread entre 0 e 30% a.a.
+    taxa_valida              boolean,                   -- indexador reconhecido e spread entre 0 e 100% a.a. (D31)
     pagamento_periodicidade  text,
     total_integralizado      numeric,
     quantidade_certificados  numeric,
@@ -271,9 +271,9 @@ begin
                end as idx,
                t ~ '^\s*\d+([.,]\d+)?\s*$' as so_numero,
                -- percentual do CDI (ex.: "100% CDI", "100% DO DI")
-               substring(t from '(\d+(?:[.,]\d+)?)\s*%\s*(?:DO\s+|DA\s+)?(?:TAXA\s+)?(?:CDI|DI)(?:[^A-Z]|$)') as pct_cdi_txt,
+               substring(t from '(\d+(?:[.,]\d+)?)\s*%\s*\+?\s*(?:DO\s+|DA\s+)?(?:TAXA\s+)?(?:CDI|DI)(?:[^A-Z]|$)') as pct_cdi_txt,
                -- texto sem o "percentual do indexador" (ex.: "100% IPCA", "100% do DI")
-               regexp_replace(t, '\d+(?:[.,]\d+)?\s*%\s*(?:DO\s+|DA\s+)?(?:TAXA\s+)?(?:CDI|DI|IPCA|IGP-?M|INCC|TR)(?:[^A-Z]|$)', ' ', 'g') as t_sem_pct
+               regexp_replace(t, '\d+(?:[.,]\d+)?\s*%\s*\+?\s*(?:DO\s+|DA\s+)?(?:TAXA\s+)?(?:CDI|DI|IPCA|IGP-?M|INCC|TR)(?:[^A-Z]|$)', ' ', 'g') as t_sem_pct
         from ultima_versao
     ),
     spread as (
@@ -309,7 +309,7 @@ begin
                      else coalesce(silver.to_num(replace(pct_cdi_txt, ',', '.')), 100) end
            end,
            spread_final,
-           coalesce(idx <> 'OUTRO' and spread_final between 0 and 30, false),
+           coalesce(idx <> 'OUTRO' and spread_final between 0 and 100, false),   -- D31
            pagamento_periodicidade,
            silver.to_num(total_integralizado),
            silver.to_num(quantidade_certificados),

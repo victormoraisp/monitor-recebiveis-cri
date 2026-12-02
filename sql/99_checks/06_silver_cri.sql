@@ -59,3 +59,19 @@ from silver.cri_serie
 where data_referencia = (select max(data_referencia) from silver.cri_serie)
 order by (not taxa_valida) desc, valor_certificados desc nulls last
 limit 15;
+
+-- 7) Cobertura e spread por classe (último mês)
+select classe,
+       count(*)                                                            as series,
+       round(100.0 * count(*) filter (where taxa_valida) / count(*), 1)    as pct_series_validas,
+       round(100.0 * sum(valor_certificados) filter (where taxa_valida)
+                   / nullif(sum(valor_certificados), 0), 1)                as pct_saldo_valido,
+       round(percentile_cont(0.5) within group (order by spread_aa)
+             filter (where taxa_valida and indexador = 'IPCA')::numeric, 2) as mediana_spread_ipca,
+       round(percentile_cont(0.5) within group (order by spread_aa)
+             filter (where taxa_valida and indexador = 'CDI')::numeric, 2)  as mediana_spread_cdi,
+       round(sum(valor_certificados) / 1e9, 2)                             as saldo_bi
+from silver.cri_serie
+where data_referencia = (select max(data_referencia) from silver.cri_serie)
+group by classe
+order by saldo_bi desc;
