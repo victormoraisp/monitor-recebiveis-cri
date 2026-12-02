@@ -32,3 +32,31 @@ Respostas brutas da API SGS do Banco Central. Uma linha por requisição; tabela
 | `carregado_em` | timestamptz | não | Data e hora da carga |
 
 Script: [`sql/01_bronze/01_bcb_series_raw.sql`](../sql/01_bronze/01_bcb_series_raw.sql) · Ingestão: [`src/ingestao/bcb_sgs.py`](../src/ingestao/bcb_sgs.py)
+
+## silver.series_bcb
+
+Cadastro das séries do Banco Central usadas no projeto.
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `codigo_serie` | integer (PK) | Código SGS |
+| `indicador` | text (único) | IPCA, CDI, SELIC, INCC-M |
+| `descricao` | text | Nome completo |
+| `periodicidade` | text | `diaria` ou `mensal` |
+| `unidade` | text | `% a.d.` ou `% a.m.` |
+
+## silver.indicadores
+
+Uma linha por série e data, tipada e sem duplicidade.
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `codigo_serie` | integer (PK, FK) | Código SGS |
+| `data` | date (PK) | Data de referência (séries mensais: dia 1) |
+| `valor` | numeric(14,6) | Valor publicado (unidade em `series_bcb`) |
+| `id_carga_bronze` | bigint | `id` da linha de origem em `bronze.bcb_series_raw` |
+| `atualizado_em` | timestamptz | Última atualização |
+
+**Carga:** `select silver.atualizar_indicadores();` — upsert a partir da bronze; em caso de dados repetidos, vale o snapshot mais recente.
+
+Script: [`sql/02_silver/01_indicadores.sql`](../sql/02_silver/01_indicadores.sql)

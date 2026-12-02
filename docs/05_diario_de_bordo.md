@@ -85,4 +85,29 @@ Conexão OK
 - Séries mensais: 94 meses (jan/2019 a out/2026).
 - CDI com 1 registro a menos que a Selic: diferença de data de divulgação; a silver vai alinhar as datas.
 
-**Pendente:** conferir valores no Supabase (`sql/99_checks/02_bronze_bcb.sql`) e validar os códigos 12 e 192.
+**Conferência no Supabase** ([`sql/99_checks/02_bronze_bcb.sql`](../sql/99_checks/02_bronze_bcb.sql)):
+
+| codigo_serie | nome_serie | registros | inicio | fim |
+|---|---|---|---|---|
+| 11 | Selic - % ao dia | 1988 | 2019-01-01 | 2026-12-01 |
+| 12 | CDI - % ao dia | 1987 | 2019-01-01 | 2026-12-01 |
+| 192 | INCC-M - variação % mensal | 94 | 2019-01-01 | 2026-12-01 |
+| 433 | IPCA - variação % mensal | 94 | 2019-01-01 | 2026-12-01 |
+
+Valores mais recentes:
+
+| codigo_serie | data | valor | leitura |
+|---|---|---|---|
+| 11 | 01/12/2026 | 0.050788 | Selic ≈ 13,65% a.a. |
+| 12 | 30/11/2026 | 0.050788 | CDI = Selic → código validado |
+| 192 | 01/10/2026 | 0.37 | INCC-M → código validado |
+| 433 | 01/10/2026 | 0.14 | IPCA |
+
+✅ Passo concluído.
+
+## 01/12/2026 — Passo 5: silver dos indicadores
+
+- Script: [`sql/02_silver/01_indicadores.sql`](../sql/02_silver/01_indicadores.sql)
+- Testes de qualidade: [`sql/99_checks/03_silver_indicadores.sql`](../sql/99_checks/03_silver_indicadores.sql)
+
+**Pendente:** executar no Supabase e rodar os testes.

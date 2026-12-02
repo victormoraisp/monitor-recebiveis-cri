@@ -30,7 +30,8 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [x] Camadas bronze, silver e gold + log de cargas
 - [x] Estrutura do repositório e documentação
 - [x] Ambiente Python e conexão com o Supabase
-- [ ] Ingestão: indicadores do Banco Central (SGS) — 🔄 em andamento
+- [x] Ingestão: indicadores do Banco Central (SGS)
+- [ ] Silver: indicadores tipados — 🔄 em andamento
 - [ ] Ingestão: Informe Mensal de CRI (CVM)
 - [ ] Geração da carteira sintética
 - [ ] Camada gold: aging, inadimplência por safra, curva de recebimento, painel CRI

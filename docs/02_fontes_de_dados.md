@@ -11,9 +11,9 @@
 | Indicador | Código SGS | Periodicidade | Validação |
 |---|---|---|---|
 | IPCA (var. % mensal) | 433 | Mensal | ✅ documentação oficial |
-| CDI (% a.d.) | 12 | Diária | ⏳ primeira carga |
+| CDI (% a.d.) | 12 | Diária | ✅ valor idêntico à Selic na primeira carga |
 | Selic (% a.d.) | 11 | Diária | ✅ página oficial (`dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic`) |
-| INCC-M (var. % mensal) | 192 | Mensal | ⏳ primeira carga |
+| INCC-M (var. % mensal) | 192 | Mensal | ✅ valores mensais coerentes na primeira carga |
 
 - **Período carregado:** a partir de 01/01/2019 (mesmo início dos Informes de CRI da CVM).
 - **Filtro obrigatório:** desde 26/03/2025 a API exige filtro de datas nas séries diárias; o script sempre envia `dataInicial` e `dataFinal`.

@@ -23,10 +23,11 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 | Camada | Objeto | Status |
 |---|---|---|
 | bronze | `etl_log` | ✅ criada |
-| bronze | `bcb_series_raw` | 🔄 script pronto |
+| bronze | `bcb_series_raw` | ✅ carregada (4 séries, desde 2019) |
 | bronze | `cvm_cri_raw` | ⏳ |
 | bronze | `carteira_contratos_raw`, `carteira_parcelas_raw` | ⏳ |
-| silver | `indicadores`, `cri_informe_mensal`, `contratos`, `parcelas` | ⏳ |
+| silver | `series_bcb`, `indicadores` + função `atualizar_indicadores()` | 🔄 script pronto |
+| silver | `cri_informe_mensal`, `contratos`, `parcelas` | ⏳ |
 | gold | `vw_aging_carteira`, `vw_inadimplencia_safra`, `vw_curva_recebimento`, `vw_painel_cri` | ⏳ |
 
 ## Conexão

@@ -13,3 +13,6 @@
 | D9 | 01/12/2026 | Bronze do BCB guarda o JSON inteiro (`jsonb`), append-only | Preserva o dado original para auditoria; reprocessamento da silver sem nova chamada à API |
 | D10 | 01/12/2026 | Falha em uma série não interrompe as demais; tudo vai para `etl_log` | Carga resiliente e rastreável |
 | D11 | 01/12/2026 | Scripts Python executados como módulo (`python -m src.ingestao.bcb_sgs`) | Imports consistentes a partir da raiz do projeto |
+| D12 | 01/12/2026 | Transformação bronze → silver feita em SQL (função `plpgsql`) | Regra de negócio fica no banco, versionada e reexecutável; demonstra SQL avançado |
+| D13 | 01/12/2026 | Upsert com `distinct on` + `on conflict` | Idempotente: rodar várias vezes não duplica; correções da fonte sobrescrevem o valor |
+| D14 | 01/12/2026 | Função com `search_path = ''` e nomes qualificados | Recomendação de segurança do Supabase para funções |
