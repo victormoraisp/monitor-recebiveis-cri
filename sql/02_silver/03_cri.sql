@@ -101,7 +101,7 @@ create table if not exists silver.cri_serie (
     situacao                 text,
     em_atraso                boolean,
     taxa_juros_texto         text,                      -- texto original
-    indexador                text,                      -- IPCA | CDI | IGP-M | INCC | TR | PRE | OUTRO
+    indexador                text,                      -- IPCA | CDI | IGP-M | INCC | TR | PRE | NAO_INFORMADO | OUTRO
     percentual_cdi           numeric,                   -- só para CDI (ex.: 100)
     spread_aa                numeric,                   -- % a.a. sobre o indexador (ou taxa pré)
     pagamento_periodicidade  text,
@@ -262,12 +262,26 @@ begin
                    when t ~ 'INCC'                               then 'INCC'
                    when t ~ '(^|[^A-Z])(CDI|DI)([^A-Z]|$)'       then 'CDI'
                    when t ~ '(^|[^A-Z])TR([^A-Z]|$)'             then 'TR'
+                   when t ~ 'N[ÃA]O DEFINIDO'
+                     or t ~ '^\s*\d+([.,]\d+)?\s*$'              then 'NAO_INFORMADO'   -- só o número, sem indexador
                    when t ~ '\d' and t ~ '%'                     then 'PRE'
                    else 'OUTRO'
                end as idx,
+               t ~ '^\s*\d+([.,]\d+)?\s*$' as so_numero,
                -- percentual do CDI (ex.: "100% CDI", "100% DO DI")
-               substring(t from '(\d+(?:[.,]\d+)?)\s*%\s*(?:DO\s+|DA\s+)?(?:TAXA\s+)?(?:CDI|DI)(?:[^A-Z]|$)') as pct_cdi_txt
+               substring(t from '(\d+(?:[.,]\d+)?)\s*%\s*(?:DO\s+|DA\s+)?(?:TAXA\s+)?(?:CDI|DI)(?:[^A-Z]|$)') as pct_cdi_txt,
+               -- texto sem o "percentual do indexador" (ex.: "100% IPCA", "100% do DI")
+               regexp_replace(t, '\d+(?:[.,]\d+)?\s*%\s*(?:DO\s+|DA\s+)?(?:TAXA\s+)?(?:CDI|DI|IPCA|IGP-?M|INCC|TR)(?:[^A-Z]|$)', ' ', 'g') as t_sem_pct
         from ultima_versao
+    ),
+    spread as (
+        select *,
+               silver.to_num(replace(coalesce(
+                   substring(t_sem_pct from '(\d+(?:[.,]\d+)?)\s*%'),       -- 1) número seguido de %
+                   substring(t_sem_pct from '\+\s*(\d+(?:[.,]\d+)?)'),     -- 2) número depois de "+"
+                   case when so_numero then trim(t) end                      -- 3) texto é só o número
+               ), ',', '.')) as spread_bruto
+        from taxa
     )
     select distinct on (cnpj_emissora, codigo_identificacao_certificado, dt_ref, classe, numero_serie, cetip)
            cnpj_emissora, codigo_identificacao_certificado, dt_ref, classe, numero_serie, cetip,
@@ -276,14 +290,12 @@ begin
            taxa_juros, idx,
            case when idx = 'CDI'
                 then coalesce(silver.to_num(replace(pct_cdi_txt, ',', '.')), 100) end,
-           coalesce(silver.to_num(replace(
-               substring(
-                   case when pct_cdi_txt is not null
-                        then regexp_replace(t, '\d+(?:[.,]\d+)?\s*%\s*(?:DO\s+|DA\s+)?(?:TAXA\s+)?(?:CDI|DI)', '', 'g')
-                        else t end
-                   from '(\d+(?:[.,]\d+)?)\s*%'),
-               ',', '.')),
-               case when pct_cdi_txt is not null then 0 end),   -- "120% do CDI" sem spread = 0
+           case
+               when so_numero and spread_bruto < 1   then spread_bruto * 100   -- "0.0892" = 8,92%
+               when spread_bruto is not null         then spread_bruto
+               when idx in ('IPCA', 'CDI', 'IGP-M', 'INCC', 'TR')
+                    and t_sem_pct !~ '\d'            then 0                    -- "IPCA", "DI", "120% do CDI"
+           end,
            pagamento_periodicidade,
            silver.to_num(total_integralizado),
            silver.to_num(quantidade_certificados),
@@ -293,7 +305,7 @@ begin
            silver.to_num(rentabilidade),
            classificacao_risco_atual,
            qtd
-    from taxa
+    from spread
     order by cnpj_emissora, codigo_identificacao_certificado, dt_ref, classe, numero_serie, cetip,
              (coalesce(valor, 0) > 0) desc,
              (coalesce(codigo_isin, '') !~ '^0*$') desc,

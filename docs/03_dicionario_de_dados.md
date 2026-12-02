@@ -99,7 +99,7 @@ Colunas de origem por tabela: ver [`sql/01_bronze/02_cvm_cri.sql`](../sql/01_bro
 | `data_vencimento` | date | Vencimento da série |
 | `situacao` / `em_atraso` | text / boolean | Adimplente ou em atraso |
 | `taxa_juros_texto` | text | Texto original da CVM |
-| `indexador` | text | IPCA, CDI, IGP-M, INCC, TR, PRE ou OUTRO |
+| `indexador` | text | IPCA, CDI, IGP-M, INCC, TR, PRE, NAO_INFORMADO (só a taxa, sem indexador) ou OUTRO (não reconhecido) |
 | `percentual_cdi` | numeric | % do CDI (só indexador CDI) |
 | `spread_aa` | numeric | Spread % a.a. sobre o indexador (ou taxa pré) |
 | `total_integralizado`, `quantidade_certificados`, `valor_certificados`, `rendimentos`, `amortizacoes`, `rentabilidade` | numeric | Valores da série no mês (`valor_certificados` = saldo) |

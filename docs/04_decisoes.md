@@ -29,3 +29,4 @@
 | D25 | 01/12/2026 | Silver da CVM com recarga completa (`truncate` + `insert`) | A bronze é recarregada por ano; reconstruir a silver inteira é simples, rápido (~220 mil linhas) e evita sobras |
 | D26 | 01/12/2026 | Taxa decomposta por expressões regulares em SQL, mantendo o texto original | Texto livre sem padrão; regras documentadas e testadas; casos não reconhecidos ficam como `OUTRO` para revisão |
 | D27 | 01/12/2026 | Conversões com `to_num` / `to_dt` que devolvem nulo em vez de erro | Um valor mal digitado não derruba a carga; o teste de qualidade conta as conversões que falharam |
+| D28 | 01/12/2026 | Revisão do parsing de taxa: percentual de qualquer indexador removido, número após `+`, `NAO_INFORMADO` para texto só com número (fração < 1 × 100), spread 0 para indexador puro | Casos reais encontrados no teste de qualidade; textos cortados na fonte continuam `OUTRO` |

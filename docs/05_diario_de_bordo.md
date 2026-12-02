@@ -415,4 +415,36 @@ Testes de qualidade: [`sql/99_checks/06_silver_cri.sql`](../sql/99_checks/06_sil
 - `cri_informe` = 73.501 = total de informes da bronze (sem reenvios).
 - `cri_serie` = 140.674 = chaves distintas (certificado + mês + classe + série + CETIP) apuradas no perfil → 856 linhas repetidas consolidadas.
 
-**Pendente:** testes de qualidade (`sql/99_checks/06_silver_cri.sql`).
+**Testes de qualidade — 1ª rodada** ([`sql/99_checks/06_silver_cri.sql`](../sql/99_checks/06_silver_cri.sql)):
+
+| informes | séries | séries com duplicidade | linhas descartadas |
+|---|---|---|---|
+| 73.501 | 140.674 | 548 | 856 |
+
+Conversões que falharam: **0** em `valor_certificados`, `data_vencimento` e `nao_pagos`.
+
+Decomposição da taxa (out/2026):
+
+| indexador | séries | % com spread | spread médio | saldo (R$ bi) |
+|---|---|---|---|---|
+| IPCA | 1.383 | 99,0 | 9,94 | 37,08 |
+| CDI | 829 | 98,6 | 3,60 | 28,63 |
+| IGP-M | 121 | 99,2 | 12,01 | 20,26 |
+| TR | 49 | 98,0 | 8,83 | 6,06 |
+| PRE | 174 | 100,0 | 10,32 | 5,75 |
+| OUTRO | 91 | 0,0 | — | 1,30 |
+| INCC | 43 | 100,0 | 11,49 | 1,24 |
+
+Casos não resolvidos (amostra) e ajuste aplicado:
+
+| padrão | problema | ajuste |
+|---|---|---|
+| `100 % IPCA + 9,00 %` | spread lido como 100 | remover "percentual do indexador" de qualquer indexador, não só do CDI |
+| `IPCA (Acumulado) + 1`, `Não definido + 4.000` | número sem `%` | 2ª regra: número depois de `+` |
+| `0.0892`, `0.148`, `11,15`, `0` | só o número, sem indexador | indexador `NAO_INFORMADO`; número < 1 tratado como fração (0.0892 → 8,92%) |
+| `DI`, `CDI`, `IPCA` | indexador sem spread | spread 0 |
+| `Atualização Monetária: Mensal, de acordo com a var` | texto cortado em 50 caracteres na própria fonte | permanece `OUTRO` (informação irrecuperável) |
+
+Regras revisadas testadas em Postgres local com os padrões acima (D28).
+
+**Pendente:** reaplicar `03_cri.sql`, recarregar e repetir os blocos 3 e 4.
