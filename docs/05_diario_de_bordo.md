@@ -186,4 +186,29 @@ Valores mais recentes:
 
 **Silver atualizada:** `select silver.atualizar_indicadores();` → **7.055** (4.163 + 2.892).
 
-**Pendente:** validar CDI × Selic meta e reexecutar os testes de integridade.
+**Validação CDI × Selic meta (% a.a.):**
+
+| ano | cdi_aa | selic_meta_aa | diferenca_pp |
+|---|---|---|---|
+| 2019 | 5.94 | 6.04 | -0.100 |
+| 2020 | 2.77 | 2.87 | -0.100 |
+| 2021 | 4.46 | 4.56 | -0.100 |
+| 2022 | 12.45 | 12.55 | -0.100 |
+| 2023 | 13.21 | 13.31 | -0.100 |
+| 2024 | 10.83 | 10.93 | -0.100 |
+| 2025 | 14.33 | 14.43 | -0.100 |
+| 2026 | 14.28 | 14.38 | -0.100 |
+
+Diferença de exatamente -0,10 p.p. em todos os anos → **código 12 (CDI) validado** contra a regra de mercado.
+
+**Testes de integridade (com a série 432):** duplicados 0 · nulos 0 · mensal fora do dia 1: 0 · diária em fim de semana: 0.
+
+✅ Passo concluído: silver dos indicadores validada.
+
+## 01/12/2026 — Passo 6: Informe Mensal de CRI (CVM)
+
+**Etapa 1 — exploração:** antes de criar a tabela bronze, um script baixa o zip de um ano e lista os CSVs, colunas, preenchimento e um exemplo de cada coluna.
+
+- Script: [`src/ingestao/explorar_cvm_cri.py`](../src/ingestao/explorar_cvm_cri.py)
+
+**Pendente:** executar a exploração com o ano de 2025.

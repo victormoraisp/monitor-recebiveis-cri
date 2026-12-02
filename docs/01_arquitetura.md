@@ -26,7 +26,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 | bronze | `bcb_series_raw` | ✅ carregada (4 séries, desde 2019) |
 | bronze | `cvm_cri_raw` | ⏳ |
 | bronze | `carteira_contratos_raw`, `carteira_parcelas_raw` | ⏳ |
-| silver | `series_bcb`, `indicadores` + função `atualizar_indicadores()` | 🔄 script pronto |
+| silver | `series_bcb`, `indicadores` + função `atualizar_indicadores()` | ✅ 5 séries, 7.055 linhas, testes aprovados |
 | silver | `cri_informe_mensal`, `contratos`, `parcelas` | ⏳ |
 | gold | `vw_aging_carteira`, `vw_inadimplencia_safra`, `vw_curva_recebimento`, `vw_painel_cri` | ⏳ |
 
