@@ -36,3 +36,24 @@ select round(sum(nullif(creditos_incorporacao_imobiliaria, '')::numeric) / 1e9, 
        round(sum(nullif(creditos_outros, '')::numeric)                   / 1e9, 2) as outros_bi
 from bronze.cvm_cri_creditos
 where data_referencia = (select max(data_referencia) from bronze.cvm_cri_creditos);
+
+-- 5) Duplicidades na classe: linhas inteiramente iguais x mesma chave com valores diferentes
+select count(*)                                                            as linhas,
+       count(distinct (to_jsonb(c) - 'id' - 'carregado_em'))              as linhas_distintas,
+       count(*) - count(distinct (to_jsonb(c) - 'id' - 'carregado_em'))   as duplicatas_exatas
+from bronze.cvm_cri_classe c;
+
+-- 6) Exemplos de chave repetida com valores diferentes
+with chave as (
+    select codigo_identificacao_certificado, data_referencia, classe, numero_serie, codigo_cetip
+    from bronze.cvm_cri_classe
+    group by 1, 2, 3, 4, 5
+    having count(distinct (to_jsonb(bronze.cvm_cri_classe) - 'id' - 'carregado_em')) > 1
+    limit 3
+)
+select c.codigo_identificacao_certificado, c.data_referencia, c.classe, c.numero_serie,
+       c.codigo_cetip, c.codigo_isin, c.data_vencimento, c.situacao,
+       c.taxa_juros, c.quantidade_certificados, c.valor_certificados
+from bronze.cvm_cri_classe c
+join chave k using (codigo_identificacao_certificado, data_referencia, classe, numero_serie, codigo_cetip)
+order by 1, 2, 3, 4;

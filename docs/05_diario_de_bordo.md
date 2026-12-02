@@ -355,4 +355,12 @@ Variações encontradas: indexador antes ou depois do spread; vírgula ou ponto 
 
 Aquisição de imóveis concentra ~59% do lastro informado; incorporação imobiliária, segmento mais próximo de uma incorporadora, ~15%.
 
-**Pendente:** confirmar a chave única da tabela `classe` (bloco 1).
+**Chave da tabela `classe`:**
+
+| linhas | chaves_distintas (cert + mês + classe + série) | chaves_com_cetip |
+|---|---|---|
+| 141.530 | 140.430 | 140.674 |
+
+Nem certificado + mês + classe + série, nem acrescentando o código CETIP, identificam cada linha: sobram 856 linhas repetidas. Investigação: separar duplicatas exatas (linha inteira igual) de linhas com a mesma chave e valores diferentes.
+
+**Pendente:** investigar as duplicidades da `classe`.
