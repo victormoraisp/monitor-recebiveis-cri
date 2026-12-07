@@ -698,4 +698,31 @@ Scripts: [`sql/03_gold/`](../sql/03_gold/) · Conferência: [`sql/99_checks/08_g
 
 Reaplicação do script e nova atualização sem erro (idempotente).
 
-**Pendente:** aplicar a gold no Supabase e conferir com os dados reais.
+**Aplicação no Supabase:** `python -m src.pipeline sql gold`.
+
+**KPIs da carteira (data-base 31/10/2026):**
+
+| Indicador | Valor |
+|---|---|
+| Contratos (ativos / quitados / distratados) | 5.000 (3.732 / 901 / 367) |
+| Taxa de distrato | 7,34% |
+| Pró-soluto originado | R$ 115,0 mi |
+| Saldo em aberto | R$ 52,5 mi |
+| Vencido | R$ 2,19 mi (4,16%) |
+| Over 90 | R$ 1,32 mi (2,50%) |
+| PDD | R$ 1,15 mi (2,20% do saldo) |
+
+**Curva de safra — ever 90 (% do pró-soluto originado), com índices reais:**
+
+| safra | 6 meses | 12 meses | 24 meses | 36 meses |
+|---|---|---|---|---|
+| 2021 | 0,49 | 1,73 | 5,28 | 8,14 |
+| 2022 | 0,59 | 2,30 | 5,22 | 7,53 |
+| 2023 | 0,54 | 2,14 | 4,92 | 7,39 |
+| 2024 | 0,46 | 2,04 | 4,69 | — |
+| 2025 | 0,60 | 2,35 | — | — |
+| 2026 | 0,71 | — | — | — |
+
+**Leitura:** a safra 2021 tem a pior curva no longo prazo — foi vendida com Selic de 2% e atravessou o ciclo de alta (13,75% em 2023, ~15% em 2025-26) em plena fase de pagamento. A safra 2026, vendida com Selic alta, tem o pior início (0,71% aos 6 meses). Os efeitos vêm do fator macro da simulação (D34): o resultado mostra que o modelo responde ao cenário de juros como esperado.
+
+✅ Passo concluído: camada gold no Supabase.

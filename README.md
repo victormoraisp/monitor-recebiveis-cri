@@ -37,7 +37,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [x] Geração da carteira sintética (5.000 contratos, ~240 mil parcelas)
 - [x] Pipeline de reconstrução completa (`src/pipeline.py`)
 - [x] Silver: carteira (aging, atraso, encargos, safra)
-- [ ] Camada gold: aging, PDD, safra, curva de recebimento, painel CRI, referência de captação — 🔄 em andamento
+- [x] Camada gold: aging, PDD, safra, curva de recebimento, painel CRI, referência de captação
 - [ ] Modelagem da curva de recebimento (Python)
 - [ ] Comparação de captações (Excel)
 - [ ] Painéis Power BI (carteira e CRIs)
