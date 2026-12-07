@@ -601,4 +601,24 @@ Teste em banco Postgres vazio: etapa `sql` criou as 3 camadas e as 11 tabelas, t
 [OK]    192 | INCC-M - variação % mensal      |    95 registros   (INCC de nov/2026 já publicado)
 ```
 
-**Pendente:** resolver o bloqueio do pandas pelo Windows e rodar `cvm`, `silver` e `carteira`.
+**R3 — pandas bloqueado:** `numpy` importava normalmente; `python -m pip install --force-reinstall --no-cache-dir pandas` resolveu (pandas 3.1.2). Nenhuma configuração de segurança do Windows foi alterada.
+
+**R4 — CVM, silver e carteira:** `python -m src.pipeline cvm silver carteira`
+
+```
+[OK]   2024 | geral 24.232 · creditos 24.232 · classe 44.323
+[OK]   2025 | geral 26.691 · creditos 26.691 · classe 51.928
+[OK]   2026 | geral 23.676 · creditos 23.676 · classe 47.574   (fallback de aspas acionado)
+--- cvm concluída em 177,7 s
+[OK]   silver.atualizar_indicadores() | 7069 | 3,1 s
+```
+
+**Ocorrência:** `atualizar_cri()` ficou sem resposta no terminal. No banco: nenhuma consulta ativa em `pg_stat_activity` e `silver.cri_serie` vazia → a conexão caiu durante a consulta longa (sem tráfego por vários minutos) e a transação foi desfeita; o Python ficou esperando indefinidamente.
+
+**Correções (D37):**
+- `src/db.py`: *keepalives* TCP na conexão (pacote a cada 30 s), para roteador/firewall não derrubarem conexões ociosas.
+- `atualizar_cri()` dividida em `atualizar_cri_informe()` e `atualizar_cri_serie()`, chamadas pelo Python em transações separadas (consultas mais curtas). A função original continua existindo e chama as duas.
+
+Testado em Postgres local com psycopg 3 e psycopg2.
+
+**Pendente:** reaplicar `03_cri.sql` e rodar `silver` e `carteira`.

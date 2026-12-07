@@ -12,7 +12,10 @@ def get_engine() -> Engine:
     url = os.getenv("SUPABASE_DB_URL")
     if not url:
         raise ValueError("SUPABASE_DB_URL não encontrada no .env")
-    return create_engine(url, pool_pre_ping=True)
+    # keepalives: evita que roteador/firewall derrube a conexão em consultas longas sem tráfego
+    return create_engine(url, pool_pre_ping=True, connect_args={
+        "keepalives": 1, "keepalives_idle": 30, "keepalives_interval": 10, "keepalives_count": 5,
+    })
 
 
 def registrar_log(engine: Engine, fonte: str, tabela_destino: str,

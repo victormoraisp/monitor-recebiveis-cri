@@ -122,18 +122,15 @@ comment on table silver.cri_serie is
 alter table silver.cri_serie enable row level security;
 
 -- 3) Recarga bronze -> silver -------------------------------------
-create or replace function silver.atualizar_cri()
-returns jsonb
+create or replace function silver.atualizar_cri_informe()
+returns integer
 language plpgsql
 set search_path = ''
 as $$
 declare
-    v_informe integer;
-    v_serie   integer;
+    v_linhas integer;
 begin
     truncate table silver.cri_informe;
-    truncate table silver.cri_serie;
-
     -- Informe: geral + creditos, versão mais recente de cada certificado/mês
     insert into silver.cri_informe (
            cnpj_emissora, codigo_certificado, data_referencia, versao, data_entrega,
@@ -226,8 +223,20 @@ begin
     where silver.to_dt(g.data_referencia) is not null
     order by g.cnpj_emissora, g.codigo_identificacao_certificado, silver.to_dt(g.data_referencia),
              silver.to_num(g.versao) desc nulls last, g.id desc;
-    get diagnostics v_informe = row_count;
+    get diagnostics v_linhas = row_count;
+    return v_linhas;
+end;
+$$;
 
+create or replace function silver.atualizar_cri_serie()
+returns integer
+language plpgsql
+set search_path = ''
+as $$
+declare
+    v_linhas integer;
+begin
+    truncate table silver.cri_serie;
     -- Séries: versão mais recente; entre linhas repetidas, prefere saldo > 0,
     -- ISIN preenchido e maior saldo
     insert into silver.cri_serie (
@@ -325,9 +334,20 @@ begin
              (coalesce(codigo_isin, '') !~ '^0*$') desc,
              valor desc nulls last,
              id desc;
-    get diagnostics v_serie = row_count;
+    get diagnostics v_linhas = row_count;
+    return v_linhas;
+end;
+$$;
 
-    return jsonb_build_object('cri_informe', v_informe, 'cri_serie', v_serie);
+-- Recarga completa (chama as duas etapas em sequência, na mesma transação)
+create or replace function silver.atualizar_cri()
+returns jsonb
+language plpgsql
+set search_path = ''
+as $$
+begin
+    return jsonb_build_object('cri_informe', silver.atualizar_cri_informe(),
+                              'cri_serie',   silver.atualizar_cri_serie());
 end;
 $$;
 

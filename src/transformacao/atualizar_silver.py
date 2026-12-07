@@ -13,13 +13,18 @@ from sqlalchemy import text
 from src.db import get_engine, registrar_log
 
 ETAPAS = {
-    "indicadores": ("silver.atualizar_indicadores()", "silver.indicadores"),
-    "cri": ("silver.atualizar_cri()", "silver.cri_informe + silver.cri_serie"),
+    "indicadores": [("silver.atualizar_indicadores()", "silver.indicadores")],
+    "cri": [("silver.atualizar_cri_informe()", "silver.cri_informe"),   # transações separadas:
+            ("silver.atualizar_cri_serie()", "silver.cri_serie")],       # consultas mais curtas
 }
 
 
 def executar(engine, nome: str) -> None:
-    funcao, destino = ETAPAS[nome]
+    for funcao, destino in ETAPAS[nome]:
+        executar_funcao(engine, funcao, destino)
+
+
+def executar_funcao(engine, funcao: str, destino: str) -> None:
     inicio = time.perf_counter()
     try:
         with engine.begin() as conn:
@@ -28,10 +33,10 @@ def executar(engine, nome: str) -> None:
         segundos = time.perf_counter() - inicio
         linhas = sum(resultado.values()) if isinstance(resultado, dict) else resultado
         registrar_log(engine, "silver", destino, linhas, "sucesso", f"{funcao} em {segundos:.1f}s: {resultado}")
-        print(f"[OK]   {funcao:<34} | {resultado} | {segundos:.1f}s")
+        print(f"[OK]   {funcao:<38} | {resultado} | {segundos:.1f}s")
     except Exception as erro:
         registrar_log(engine, "silver", destino, None, "erro", f"{funcao}: {str(erro)[:450]}")
-        print(f"[ERRO] {funcao:<34} | {erro}")
+        print(f"[ERRO] {funcao:<38} | {erro}")
 
 
 def main() -> None:
