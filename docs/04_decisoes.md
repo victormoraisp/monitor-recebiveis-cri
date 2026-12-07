@@ -37,3 +37,4 @@
 | D33 | 07/12/2026 | Semente fixa (42) e substituição completa a cada geração | Resultado reprodutível por qualquer pessoa que clonar o repositório |
 | D34 | 07/12/2026 | Atraso influenciado pela Selic meta real do mês | Liga a carteira ao cenário macro das séries do BCB; permite discutir efeito de juros na inadimplência |
 | D35 | 07/12/2026 | Correção da parcela pelo INCC até as chaves e IPCA depois, com índices reais | Prática do mercado imobiliário; usa a silver dos indicadores |
+| D36 | 07/12/2026 | Pipeline único (`src/pipeline.py`) para reconstruir o banco do zero | Após a exclusão acidental do projeto, a reconstrução passa a ser um comando; prova a reprodutibilidade do repositório |

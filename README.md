@@ -57,6 +57,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 │   ├── transformacao/ # aplicar_sql.py, atualizar_silver.py
 │   ├── geracao/       # carteira_sintetica.py
 │   ├── modelagem/     # curva de recebimento
+│   ├── pipeline.py    # reconstrução completa do banco
 │   ├── db.py          # conexão com o Supabase + registro no etl_log
 │   └── test_conexao.py
 ├── tests/             # testes de qualidade de dados
@@ -81,10 +82,11 @@ python src/test_conexao.py
 
 Os scripts da pasta `sql/` são executados em ordem numérica (SQL Editor do Supabase ou `python -m src.transformacao.aplicar_sql <arquivo>`).
 
+Pipeline completo (banco vazio → bronze → silver), em um comando:
+
 ```powershell
-python -m src.ingestao.bcb_sgs            # bronze: Banco Central
-python -m src.ingestao.cvm_cri            # bronze: CVM (2024-2026)
-python -m src.transformacao.atualizar_silver   # bronze -> silver
+python -m src.pipeline                  # sql, bcb, cvm, silver, carteira
+python -m src.pipeline silver carteira  # só as etapas informadas
 ```
 
 ## Segurança

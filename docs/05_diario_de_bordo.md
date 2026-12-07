@@ -572,4 +572,19 @@ Testado em Postgres local com os casos acima.
 - Tabelas: [`sql/01_bronze/03_carteira_sintetica.sql`](../sql/01_bronze/03_carteira_sintetica.sql)
 - Gravação local de teste: ~40 s; segunda execução substitui a primeira sem duplicar.
 
-**Pendente:** criar as tabelas no Supabase e gerar a carteira.
+**Ocorrências ao executar no computador local:**
+
+1. `failed to resolve host 'db.<ref>.supabase.co'` — o `.env` apontava para a conexão direta (IPv6).
+2. `ImportError: DLL load failed ... Uma política de Controle de Aplicativo bloqueou este arquivo` ao importar o pandas — bloqueio do Windows, não do projeto.
+3. **O projeto do Supabase foi excluído por engano.** Todo o banco precisa ser reconstruído.
+
+## 07/12/2026 — Reconstrução do banco
+
+Como todo o banco está versionado em scripts idempotentes (D5, D13, D20, D25, D33), a reconstrução não depende de nenhum passo manual registrado só na memória. Para torná-la um comando único:
+
+- [`src/pipeline.py`](../src/pipeline.py): executa em ordem `sql` (todos os scripts de `00_setup`, `01_bronze`, `02_silver`) → `bcb` → `cvm` → `silver` → `carteira`. Aceita etapas avulsas (`python -m src.pipeline sql bcb`).
+- [`src/test_conexao.py`](../src/test_conexao.py) reescrito sem pandas: mostra a versão do servidor e as camadas existentes.
+
+Teste em banco Postgres vazio: etapa `sql` criou as 3 camadas e as 11 tabelas, todas com RLS, em 0,3 s; segunda execução sem erro (idempotente).
+
+**Pendente:** criar o novo projeto no Supabase, ajustar o `.env` (Session pooler), resolver o bloqueio do pandas e rodar o pipeline.
