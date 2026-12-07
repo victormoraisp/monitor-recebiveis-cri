@@ -669,3 +669,33 @@ Após a correção, todos os testes zerados e reconciliação bronze × silver e
 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ✅ Passo concluído: silver da carteira validada. **Camada silver completa** (indicadores, CRIs e carteira).
+
+## 07/12/2026 — Passo 10: camada gold
+
+**Escopo aprovado:** 5 visões ligadas às responsabilidades da vaga, mais KPIs e lastro.
+
+| Objeto | Tipo | Pergunta |
+|---|---|---|
+| `gold.vw_aging_carteira` | view | Aging + PDD por empreendimento, cidade, UF e fase da obra |
+| `gold.vw_kpis_carteira` | view | Resumo da data-base: saldo, vencido, over 90, PDD, distratos |
+| `gold.vw_inadimplencia_safra` | materialized view | Curva de safra: % over 90 (estoque) e % ever 90 (acumulado) por meses de vida |
+| `gold.vw_curva_recebimento` | materialized view | Previsto × recebido por mês e projeção dos meses futuros |
+| `gold.vw_painel_cri` | materialized view | Mercado de CRI por mês, classe e indexador: saldo, atraso, spread (p25/mediana/p75/ponderado) |
+| `gold.vw_cri_lastro` | view | Natureza do lastro e inadimplência da carteira dos CRIs |
+| `gold.vw_referencia_captacao` | view | Custo de captação via CRI sênior (IPCA+ e CDI+) com CDI atual e IPCA 12 meses |
+| `gold.premissa_pdd` | tabela | Percentual de provisão por faixa de atraso |
+| `gold.atualizar()` | função | Atualiza as materialized views |
+
+Scripts: [`sql/03_gold/`](../sql/03_gold/) · Conferência: [`sql/99_checks/08_gold.sql`](../sql/99_checks/08_gold.sql) · Pipeline: nova etapa `gold`.
+
+**Ajuste durante o teste local:** a 1ª versão da curva de safra media só o **estoque** acima de 90 dias, que sobe e desce conforme clientes regularizam ou distratam — a curva não era monótona (ex.: 1,22% aos 24 meses e 1,06% aos 36). Incluída a métrica **ever 90** (acumulado de parcelas que já passaram de 90 dias), padrão de mercado para comparar safras (D42). Com índices simulados, as safras mais novas aparecem levemente piores (efeito da Selic mais alta, D34):
+
+| safra | 6 meses | 12 meses | 24 meses | 36 meses |
+|---|---|---|---|---|
+| 2021 | 0,49% | 1,76% | 4,69% | 7,19% |
+| 2023 | 0,55% | 2,12% | 5,06% | 7,54% |
+| 2025 | 0,56% | 2,37% | | |
+
+Reaplicação do script e nova atualização sem erro (idempotente).
+
+**Pendente:** aplicar a gold no Supabase e conferir com os dados reais.

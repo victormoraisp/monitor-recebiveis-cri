@@ -1,4 +1,4 @@
-"""Recarrega a camada silver (bronze -> silver) e registra no etl_log.
+"""Recarrega a camada silver (bronze -> silver) e a gold, registrando no etl_log.
 
 Execução (na raiz do projeto):
     python -m src.transformacao.atualizar_silver            # tudo
@@ -18,6 +18,7 @@ ETAPAS = {
     "cri": [("silver.atualizar_cri_informe()", "silver.cri_informe"),   # transações separadas:
             ("silver.atualizar_cri_serie()", "silver.cri_serie")],       # consultas mais curtas
     "carteira": [("silver.atualizar_carteira()", "silver.carteira_contratos + silver.carteira_parcelas")],
+    "gold": [("gold.atualizar()", "gold (materialized views)")],
 }
 
 

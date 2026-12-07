@@ -41,3 +41,7 @@
 | D37 | 07/12/2026 | Keepalives TCP na conexão e recarga da silver da CVM em duas transações | Conexão caiu em silêncio durante consulta longa no projeto novo; consultas menores e conexão "viva" evitam espera infinita |
 | D38 | 07/12/2026 | `perfil_risco` fica só na bronze | É o "gabarito" da simulação; a área não conheceria esse dado, então análises e modelos não podem usá-lo |
 | D39 | 07/12/2026 | Posição da carteira estritamente na data-base: nada vence "em atraso" no próprio dia e nenhum pagamento após a data-base | Regras encontradas pelos testes de consistência; garantem aging coerente |
+| D40 | 07/12/2026 | Visões pesadas como materialized views, atualizadas por `gold.atualizar()` no pipeline | Power BI carrega rápido e sem risco de tempo esgotado; as leves ficam como views comuns, sempre atualizadas |
+| D41 | 07/12/2026 | PDD por faixa de atraso em tabela de premissas (0,5% a vencer → 100% acima de 360 dias) | Premissa explícita e editável, inspirada na lógica de faixas da Resolução CMN 2.682; não é a política contábil de nenhuma empresa |
+| D42 | 07/12/2026 | Curva de safra com duas métricas: estoque over 90 e ever 90 acumulado | O estoque oscila com curas e distratos; o ever 90 é monótono e é o padrão para comparar safras |
+| D43 | 07/12/2026 | Projeção da curva de recebimento = a vencer × taxa histórica de recebimento das parcelas vencidas há mais de 180 dias | Taxa calculada só sobre parcelas "maduras", sem viés das recentes; premissa simples e auditável |

@@ -161,3 +161,18 @@ Parcelas da bronze mais:
 | `em_aberto` | boolean | Vencida ou a vencer na data-base |
 
 **Carga:** `select silver.atualizar_carteira();` · Script: [`sql/02_silver/05_carteira.sql`](../sql/02_silver/05_carteira.sql)
+
+## Camada gold
+
+| Objeto | Granularidade | Principais colunas |
+|---|---|---|
+| `gold.vw_aging_carteira` | empreendimento × faixa de atraso | `saldo`, `parcelas`, `contratos`, `pct_pdd`, `pdd`, `ordem_faixa` |
+| `gold.vw_kpis_carteira` | 1 linha (data-base) | `saldo_aberto`, `saldo_vencido`, `pct_vencido`, `saldo_over90`, `pct_over90`, `pdd`, `pct_pdd`, `taxa_distrato` |
+| `gold.vw_inadimplencia_safra` | safra × mês de vida | `valor_safra`, `saldo_over90`, `pct_over90` (estoque), `saldo_ever90`, `pct_ever90` (acumulado) |
+| `gold.vw_curva_recebimento` | mês | `tipo` (realizado/projetado), `valor_previsto`, `valor_recebido` (em dia/atraso/antecipado), `valor_a_vencer`, `valor_projetado`, `taxa_recebimento` |
+| `gold.vw_painel_cri` | mês × classe × indexador | `series`, `saldo`, `saldo_em_atraso`, `pct_saldo_em_atraso`, `spread_mediano`, `spread_p25`, `spread_p75`, `spread_ponderado` |
+| `gold.vw_cri_lastro` | mês | créditos por natureza, `a_vencer`, `nao_pagos`, `pct_nao_pagos`, faixas de não pagos, `pre_pagamentos` |
+| `gold.vw_referencia_captacao` | indexador (IPCA, CDI) | `spread_p25/mediano/p75` de CRI sênior, `indexador_aa`, `custo_total_aa_mediano` |
+| `gold.premissa_pdd` | faixa de atraso | `pct_pdd` |
+
+**Atualização:** `select gold.atualizar();` (ou `python -m src.pipeline gold`).
