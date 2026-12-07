@@ -13,3 +13,6 @@ data/*
 
 # Power BI / Excel temporários
 ~$*
+
+# Base exportada para o Power Pivot (gerada por src/excel/exportar_base_powerpivot.py)
+excel/dados/

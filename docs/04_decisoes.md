@@ -48,3 +48,5 @@
 | D44 | 07/12/2026 | Planilha gerada por Python com fórmulas do Excel (não valores) | Atualizável com as taxas da gold e auditável/editável no case; premissas em azul, fórmulas em preto |
 | D45 | 07/12/2026 | Três estruturas no mesmo montante/prazo/amortização (SAC, carência com juros) | Isola o efeito de indexador, spread e custos; comparação justa |
 | D46 | 07/12/2026 | Cenários por aproximação de primeira ordem (indexador × spread + carregamento de custos do caso-base) | Tabelas de dados do Excel não funcionam em arquivo gerado; aproximação documentada e suficiente para mostrar a virada entre estruturas |
+| D47 | 07/12/2026 | Power Pivot montado no Excel a partir de CSVs exportados (modelo estrela), com roteiro e medidas documentados | O modelo de dados não é gerável por script; importação via Power Query + relacionamentos + DAX é o fluxo real da ferramenta |
+| D48 | 07/12/2026 | Duas relações com o calendário (vencimento ativa, pagamento inativa) | Previsto por vencimento e recebido por pagamento no mesmo eixo de tempo, com `USERELATIONSHIP` |

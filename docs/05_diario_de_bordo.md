@@ -747,3 +747,17 @@ Reaplicação do script e nova atualização sem erro (idempotente).
 **Leitura:** com o CDI em 13,65% e o IPCA em ~4,5%, o juro real embutido no CDI é ~8,8% a.a.; somado ao spread da dívida (2,8%), o custo real da dívida passa de 11,8% a.a., acima dos 9,5% de spread real do CRI IPCA+ — por isso o CRI IPCA+ fica ~260 bps mais barato, **mas** o emissor assume o risco de inflação. A aba Cenários mostra a virada: com IPCA de 6% a 7% e CDI em 10% a 11,5%, a dívida bancária passa a ser a mais barata.
 
 **Pendente:** gerar a planilha com as taxas reais da gold.
+
+## 07/12/2026 — Passo 12: Power Pivot e tabelas dinâmicas (Excel)
+
+**Pedido:** mostrar Power Pivot (modelo de dados + DAX com CALCULATE e filtros) e tabelas dinâmicas como base de gráficos.
+
+**Limitação técnica:** o modelo de dados do Power Pivot e as tabelas dinâmicas não podem ser gerados por script de forma confiável (o modelo é um banco interno do Excel). Solução (D47): o script exporta a base em modelo estrela e o modelo é montado no Excel, seguindo o roteiro documentado — o que também demonstra o domínio da ferramenta.
+
+- Exportação: [`src/excel/exportar_base_powerpivot.py`](../src/excel/exportar_base_powerpivot.py) → `excel/dados/` (fParcelas, dContratos, dCalendario, dFaixa; fora do git)
+- Roteiro, relacionamentos e 14 medidas DAX: [`excel/power_pivot.md`](../excel/power_pivot.md)
+- Conceitos DAX cobertos: `CALCULATE` com filtros, `DIVIDE`, `SUMX` + `RELATED`, `ALL`, `USERELATIONSHIP` (relação inativa por data de pagamento), `DISTINCTCOUNT`.
+
+Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 faixas.
+
+**Pendente:** exportar a base e montar o modelo no Excel.
