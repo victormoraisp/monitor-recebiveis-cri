@@ -107,3 +107,32 @@ Colunas de origem por tabela: ver [`sql/01_bronze/02_cvm_cri.sql`](../sql/01_bro
 | `qtd_linhas_origem` | integer | Linhas na bronze para a mesma série/mês (> 1 = duplicidade resolvida) |
 
 **Carga:** `select silver.atualizar_cri();` · Script: [`sql/02_silver/03_cri.sql`](../sql/02_silver/03_cri.sql)
+
+## bronze.carteira_contratos_raw
+
+Contratos de pró-soluto sintéticos. Gerador: [`src/geracao/carteira_sintetica.py`](../src/geracao/carteira_sintetica.py).
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `id_contrato` (PK), `id_cliente` | integer | Identificadores |
+| `empreendimento`, `cidade`, `uf` | text | Empreendimento fictício |
+| `data_lancamento`, `data_entrega_chaves`, `data_venda` | date | Datas do empreendimento e da venda |
+| `valor_imovel`, `valor_pro_soluto` | numeric | Valores do contrato |
+| `qtd_parcelas` | integer | 36, 48 ou 60 |
+| `perfil_risco` | text | bom, medio, ruim (parâmetro da simulação; não usar como variável explicativa "real") |
+| `renda_familiar` | numeric | Renda declarada |
+| `status_contrato` | text | ativo, quitado, distratado |
+| `data_quitacao`, `data_distrato` | date | Eventos de encerramento |
+| `data_base`, `semente` | date, integer | Posição da carteira e semente da geração |
+
+## bronze.carteira_parcelas_raw
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `id_contrato`, `numero_parcela` | PK | |
+| `data_vencimento` | date | Vencimento |
+| `indice_correcao` | text | INCC (antes das chaves) ou IPCA (depois) |
+| `valor_original`, `fator_correcao`, `valor_corrigido` | numeric | Valor nominal, fator acumulado e valor corrigido |
+| `data_pagamento`, `valor_pago` | date, numeric | Pagamento (com multa e juros se em atraso) |
+| `status` | text | paga, paga_em_atraso, antecipada, vencida, a_vencer, cancelada |
+| `data_base` | date | Posição da carteira |

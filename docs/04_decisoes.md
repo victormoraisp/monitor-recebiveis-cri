@@ -33,3 +33,7 @@
 | D29 | 01/12/2026 | Scripts SQL longos e recargas da silver executados pelo Python (`aplicar_sql`, `atualizar_silver`) | O SQL Editor do Supabase tem limite de tempo de resposta; pelo Python o `statement_timeout` é controlado e cada execução fica no `etl_log` |
 | D30 | 01/12/2026 | Coluna `taxa_valida` (indexador reconhecido e spread 0–30% a.a.) em vez de regras para cada erro de digitação | Casos restantes são erros na fonte com retorno decrescente; a flag separa o que é confiável para análise de taxa sem descartar o saldo |
 | D31 | 01/12/2026 | `taxa_valida` = taxa lida corretamente (spread 0–100% a.a.); taxa de mercado analisada na classe Sênior | O corte de 30% (D30) excluía subordinadas legítimas com spreads altos, que concentravam ~21% do saldo; separar por classe responde melhor à pergunta de negócio |
+| D32 | 07/12/2026 | Carteira sintética de pró-soluto, 5.000 contratos, perfis de risco + cadeia de atraso | Recebível típico de incorporadora do segmento econômico; gera aging, safras e curva de recebimento realistas |
+| D33 | 07/12/2026 | Semente fixa (42) e substituição completa a cada geração | Resultado reprodutível por qualquer pessoa que clonar o repositório |
+| D34 | 07/12/2026 | Atraso influenciado pela Selic meta real do mês | Liga a carteira ao cenário macro das séries do BCB; permite discutir efeito de juros na inadimplência |
+| D35 | 07/12/2026 | Correção da parcela pelo INCC até as chaves e IPCA depois, com índices reais | Prática do mercado imobiliário; usa a silver dos indicadores |

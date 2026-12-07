@@ -539,3 +539,37 @@ Testado em Postgres local com os casos acima.
 - Referência de mercado para comparar captações: **CRI sênior ≈ IPCA + 9,5% a.a. ou CDI + 3,5% a.a.** (mediana, out/2026).
 
 ✅ Passo concluído: silver da CVM validada.
+
+## 07/12/2026 — Passo 8: carteira sintética (bronze)
+
+**Escopo aprovado:** pró-soluto de incorporadora do segmento econômico, 5.000 contratos.
+
+**Modelo de geração** ([`src/geracao/carteira_sintetica.py`](../src/geracao/carteira_sintetica.py), semente 42):
+
+| Elemento | Regra |
+|---|---|
+| Empreendimentos | 20 fictícios em 12 cidades; lançamento entre jun/2020 e dez/2025; chaves 24 a 30 meses depois |
+| Vendas | jan/2021 a set/2026, até 36 meses após o lançamento |
+| Contrato | imóvel de R$ 190 a 320 mil; pró-soluto de 6% a 12% do imóvel; 36, 48 ou 60 parcelas mensais |
+| Correção | **INCC** até as chaves e **IPCA** depois, com os índices reais de `silver.indicadores` |
+| Perfis de risco | bom 66%, médio 24%, ruim 10% — definem chance de atrasar, de regularizar e de quitar |
+| Cadeia de atraso | em dia → atrasa (prob. do perfil × fator Selic); em atraso → regulariza tudo ou acumula mais uma parcela |
+| Fator macro | Selic meta do mês: 10% a.a. = 1,0; cada ponto acima aumenta 4% a chance de atraso |
+| Distrato | a partir de 6 parcelas em atraso, 6% ao mês; parcelas não pagas viram `cancelada` |
+| Quitação antecipada | só clientes em dia; probabilidade maior no mês das chaves |
+| Encargos | pagamento em atraso com multa de 2% + juros de 1% a.m. pro rata |
+
+**Calibração (testada em Postgres local):** a 1ª versão gerou só 0,9% de carteira vencida, abaixo do esperado para pró-soluto. Ajustes: menor chance de regularização, distrato mais lento, perfil ruim um pouco maior. Resultado final:
+
+| Indicador | Valor |
+|---|---|
+| Contratos / parcelas | 5.000 / ~240 mil |
+| Contratos ativos / quitados / distratados | 75,1% / 17,6% / 7,3% |
+| Carteira em aberto | R$ 53,4 mi |
+| Vencido | R$ 2,4 mi (4,4% da carteira em aberto) |
+| Aging do vencido (R$ mi) | 1–30: 0,34 · 31–60: 0,28 · 61–90: 0,22 · 91–180: 0,48 · 181–360: 0,50 · >360: 0,52 |
+
+- Tabelas: [`sql/01_bronze/03_carteira_sintetica.sql`](../sql/01_bronze/03_carteira_sintetica.sql)
+- Gravação local de teste: ~40 s; segunda execução substitui a primeira sem duplicar.
+
+**Pendente:** criar as tabelas no Supabase e gerar a carteira.

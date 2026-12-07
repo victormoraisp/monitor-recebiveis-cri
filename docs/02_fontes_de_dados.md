@@ -39,3 +39,4 @@ Página: https://dados.cvm.gov.br/dataset/securit-doc-inf_mensal_cri
 - Dados internos de carteira de incorporadoras não são públicos.
 - Contratos, parcelas e pagamentos de clientes fictícios são gerados em Python (`src/geracao`), com regras de atraso, pré-pagamento e distratos parametrizáveis.
 - Permite calcular aging, roll rate, inadimplência por safra e curva de recebimento.
+- Regras e calibração: ver diário de bordo (passo 8) e decisões D32 a D35.

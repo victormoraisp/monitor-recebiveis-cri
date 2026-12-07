@@ -34,7 +34,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [x] Silver: indicadores tipados e validados (5 séries, 7.055 linhas)
 - [x] Ingestão: Informe Mensal de CRI (CVM) — 288.532 linhas, 2024–2026
 - [x] Silver: CRIs tipados, deduplicados e com taxa decomposta (>99% do saldo)
-- [ ] Geração da carteira sintética
+- [ ] Geração da carteira sintética — 🔄 em andamento
 - [ ] Camada gold: aging, inadimplência por safra, curva de recebimento, painel CRI
 - [ ] Modelagem da curva de recebimento (Python)
 - [ ] Comparação de captações (Excel)
@@ -55,7 +55,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 ├── src/
 │   ├── ingestao/      # extração das fontes → bronze
 │   ├── transformacao/ # aplicar_sql.py, atualizar_silver.py
-│   ├── geracao/       # carteira sintética
+│   ├── geracao/       # carteira_sintetica.py
 │   ├── modelagem/     # curva de recebimento
 │   ├── db.py          # conexão com o Supabase + registro no etl_log
 │   └── test_conexao.py
