@@ -744,6 +744,6 @@ Reaplicação do script e nova atualização sem erro (idempotente).
 | Dívida bancária CDI+ | 18,03% | 12,94% | 3,85% | −9,2 | 2 |
 | CRI CDI+ | 18,74% | 13,63% | 4,48% | −10,8 | 3 |
 
-**Leitura:** com o CDI em 13,65% e o IPCA em ~4,5%, o juro real embutido no CDI (~8,8%) supera o spread do CRI IPCA+ (9,5%) menos os custos — o CRI IPCA+ fica ~260 bps mais barato que a dívida, **mas** o emissor assume o risco de inflação. A aba Cenários mostra a virada: com IPCA de 6% a 7% e CDI em 10% a 11,5%, a dívida bancária passa a ser a mais barata.
+**Leitura:** com o CDI em 13,65% e o IPCA em ~4,5%, o juro real embutido no CDI é ~8,8% a.a.; somado ao spread da dívida (2,8%), o custo real da dívida passa de 11,8% a.a., acima dos 9,5% de spread real do CRI IPCA+ — por isso o CRI IPCA+ fica ~260 bps mais barato, **mas** o emissor assume o risco de inflação. A aba Cenários mostra a virada: com IPCA de 6% a 7% e CDI em 10% a 11,5%, a dívida bancária passa a ser a mais barata.
 
 **Pendente:** gerar a planilha com as taxas reais da gold.
