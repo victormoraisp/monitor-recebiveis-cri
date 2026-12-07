@@ -45,3 +45,6 @@
 | D41 | 07/12/2026 | PDD por faixa de atraso em tabela de premissas (0,5% a vencer → 100% acima de 360 dias) | Premissa explícita e editável, inspirada na lógica de faixas da Resolução CMN 2.682; não é a política contábil de nenhuma empresa |
 | D42 | 07/12/2026 | Curva de safra com duas métricas: estoque over 90 e ever 90 acumulado | O estoque oscila com curas e distratos; o ever 90 é monótono e é o padrão para comparar safras |
 | D43 | 07/12/2026 | Projeção da curva de recebimento = a vencer × taxa histórica de recebimento das parcelas vencidas há mais de 180 dias | Taxa calculada só sobre parcelas "maduras", sem viés das recentes; premissa simples e auditável |
+| D44 | 07/12/2026 | Planilha gerada por Python com fórmulas do Excel (não valores) | Atualizável com as taxas da gold e auditável/editável no case; premissas em azul, fórmulas em preto |
+| D45 | 07/12/2026 | Três estruturas no mesmo montante/prazo/amortização (SAC, carência com juros) | Isola o efeito de indexador, spread e custos; comparação justa |
+| D46 | 07/12/2026 | Cenários por aproximação de primeira ordem (indexador × spread + carregamento de custos do caso-base) | Tabelas de dados do Excel não funcionam em arquivo gerado; aproximação documentada e suficiente para mostrar a virada entre estruturas |

@@ -39,7 +39,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [x] Silver: carteira (aging, atraso, encargos, safra)
 - [x] Camada gold: aging, PDD, safra, curva de recebimento, painel CRI, referência de captação
 - [ ] Modelagem da curva de recebimento (Python)
-- [ ] Comparação de captações (Excel)
+- [ ] Comparação de captações (Excel) — 🔄 em andamento
 - [ ] Painéis Power BI (carteira e CRIs)
 - [ ] Testes de qualidade e automação
 - [ ] Relatório de achados
@@ -64,7 +64,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 │   └── test_conexao.py
 ├── tests/             # testes de qualidade de dados
 ├── notebooks/         # análises exploratórias
-├── excel/             # comparação de captações
+├── excel/             # comparacao_captacoes.xlsx (gerada por src/excel/)
 ├── powerbi/           # arquivos .pbix
 ├── relatorios/        # relatório de achados
 └── data/              # arquivos locais (ignorado no git)

@@ -726,3 +726,24 @@ Reaplicação do script e nova atualização sem erro (idempotente).
 **Leitura:** a safra 2021 tem a pior curva no longo prazo — foi vendida com Selic de 2% e atravessou o ciclo de alta (13,75% em 2023, ~15% em 2025-26) em plena fase de pagamento. A safra 2026, vendida com Selic alta, tem o pior início (0,71% aos 6 meses). Os efeitos vêm do fator macro da simulação (D34): o resultado mostra que o modelo responde ao cenário de juros como esperado.
 
 ✅ Passo concluído: camada gold no Supabase.
+
+## 07/12/2026 — Passo 11: comparação de captações (Excel)
+
+**Premissas aprovadas:** R$ 100 mi, 60 meses, carência de 12 meses (juros pagos), amortização SAC depois; custo do CRI de 1,5% inicial + 0,3% a.a.
+
+- Gerador: [`src/excel/comparacao_captacoes.py`](../src/excel/comparacao_captacoes.py) → [`excel/comparacao_captacoes.xlsx`](../excel/comparacao_captacoes.xlsx)
+- Taxas lidas de `gold.vw_referencia_captacao` (spread mediano de CRI sênior, CDI atual, IPCA 12 meses); sem banco, usa valores de referência.
+- Abas: Leia-me · Premissas · Fluxo CRI IPCA · Fluxo CRI CDI · Fluxo Divida · Comparativo (TIR, custo real, equivalente CDI+, VPL a CDI, ranking, gráfico do saldo) · Cenários (sensibilidade e estrutura mais barata por IPCA × CDI).
+- 1.539 fórmulas, 0 erros após recálculo; saldo final = 0 nas três estruturas (checagem do SAC).
+
+**Resultado com taxas de referência** (IPCA 12m 4,50% estimado · CDI 13,65% · CRI IPCA+ 9,50% · CRI CDI+ 3,50% · dívida CDI+ 2,80%):
+
+| Estrutura | Custo efetivo a.a. | Custo real a.a. | Equivalente CDI+ | VPL a CDI (R$ mi) | Ranking |
+|---|---|---|---|---|---|
+| CRI IPCA+ | 15,44% | 10,46% | 1,57% | −4,1 | 1 |
+| Dívida bancária CDI+ | 18,03% | 12,94% | 3,85% | −9,2 | 2 |
+| CRI CDI+ | 18,74% | 13,63% | 4,48% | −10,8 | 3 |
+
+**Leitura:** com o CDI em 13,65% e o IPCA em ~4,5%, o juro real embutido no CDI (~8,8%) supera o spread do CRI IPCA+ (9,5%) menos os custos — o CRI IPCA+ fica ~260 bps mais barato que a dívida, **mas** o emissor assume o risco de inflação. A aba Cenários mostra a virada: com IPCA de 6% a 7% e CDI em 10% a 11,5%, a dívida bancária passa a ser a mais barata.
+
+**Pendente:** gerar a planilha com as taxas reais da gold.
