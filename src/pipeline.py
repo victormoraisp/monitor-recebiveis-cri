@@ -5,7 +5,7 @@ Etapas (em ordem):
     bcb       ingestão do Banco Central (SGS)            -> bronze
     cvm       ingestão do Informe Mensal de CRI (CVM)    -> bronze
     silver    bronze -> silver (indicadores e CRIs)
-    carteira  carteira sintética (usa os índices da silver) -> bronze
+    carteira  carteira sintética (usa os índices da silver) -> bronze -> silver
 
 Todos os scripts são idempotentes: rodar de novo não duplica dados.
 
@@ -40,14 +40,17 @@ def etapa_cvm() -> None:
 
 def etapa_silver() -> None:
     from src.transformacao import atualizar_silver
-    sys.argv = sys.argv[:1]          # todas as recargas
-    atualizar_silver.main()
+    engine = atualizar_silver.get_engine()
+    for nome in ("indicadores", "cri"):          # a carteira depende da etapa seguinte
+        atualizar_silver.executar(engine, nome)
 
 
 def etapa_carteira() -> None:
     from src.geracao import carteira_sintetica
+    from src.transformacao import atualizar_silver
     sys.argv = sys.argv[:1]
-    carteira_sintetica.main()
+    carteira_sintetica.main()                    # bronze (usa índices da silver)
+    atualizar_silver.executar(atualizar_silver.get_engine(), "carteira")   # silver
 
 
 ETAPAS = {

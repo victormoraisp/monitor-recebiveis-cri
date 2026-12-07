@@ -157,7 +157,7 @@ def simular_parcelas(rng, c: dict, incc: dict, ipca: dict, selic: dict) -> list[
     c.update(status_contrato="ativo", data_quitacao=None, data_distrato=None)
     for i, parc in enumerate(parcelas):
         venc = parc["data_vencimento"]
-        if venc > DATA_BASE:
+        if venc >= DATA_BASE:          # vence na data-base ou depois: ainda não está em atraso
             break
 
         # quitação antecipada (só quem está em dia): mês a mês ou no mês das chaves
@@ -173,8 +173,8 @@ def simular_parcelas(rng, c: dict, incc: dict, ipca: dict, selic: dict) -> list[
 
         macro = fator_macro(selic, mes(venc))
         if atrasadas:
-            if rng.random() < p["p_cura"]:                      # regulariza tudo
-                data_pag = venc + timedelta(days=int(rng.integers(0, 15)))
+            data_pag = venc + timedelta(days=int(rng.integers(0, 15)))
+            if rng.random() < p["p_cura"] and data_pag <= DATA_BASE:   # regulariza tudo
                 for a in atrasadas + [parc]:
                     a.update(data_pagamento=data_pag, status="paga_em_atraso" if data_pag > a["data_vencimento"] else "paga",
                              valor_pago=valor_com_mora(a["valor_corrigido"], a["data_vencimento"], data_pag))
@@ -188,6 +188,9 @@ def simular_parcelas(rng, c: dict, incc: dict, ipca: dict, selic: dict) -> list[
                 data_pag = venc + timedelta(days=int(rng.integers(1, 11)))
             else:
                 data_pag = venc - timedelta(days=int(rng.integers(0, 6)))
+            if data_pag > DATA_BASE:                            # pagaria depois da data-base:
+                atrasadas.append(parc)                          # na posição, está em atraso
+                continue
             parc.update(data_pagamento=data_pag,
                         status="paga_em_atraso" if data_pag > venc else "paga",
                         valor_pago=valor_com_mora(parc["valor_corrigido"], venc, data_pag))

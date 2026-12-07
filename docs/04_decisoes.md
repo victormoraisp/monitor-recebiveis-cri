@@ -39,3 +39,5 @@
 | D35 | 07/12/2026 | Correção da parcela pelo INCC até as chaves e IPCA depois, com índices reais | Prática do mercado imobiliário; usa a silver dos indicadores |
 | D36 | 07/12/2026 | Pipeline único (`src/pipeline.py`) para reconstruir o banco do zero | Após a exclusão acidental do projeto, a reconstrução passa a ser um comando; prova a reprodutibilidade do repositório |
 | D37 | 07/12/2026 | Keepalives TCP na conexão e recarga da silver da CVM em duas transações | Conexão caiu em silêncio durante consulta longa no projeto novo; consultas menores e conexão "viva" evitam espera infinita |
+| D38 | 07/12/2026 | `perfil_risco` fica só na bronze | É o "gabarito" da simulação; a área não conheceria esse dado, então análises e modelos não podem usá-lo |
+| D39 | 07/12/2026 | Posição da carteira estritamente na data-base: nada vence "em atraso" no próprio dia e nenhum pagamento após a data-base | Regras encontradas pelos testes de consistência; garantem aging coerente |

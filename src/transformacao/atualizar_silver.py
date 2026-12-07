@@ -4,6 +4,7 @@ Execução (na raiz do projeto):
     python -m src.transformacao.atualizar_silver            # tudo
     python -m src.transformacao.atualizar_silver cri        # só CVM
     python -m src.transformacao.atualizar_silver indicadores
+    python -m src.transformacao.atualizar_silver carteira
 """
 import sys
 import time
@@ -16,6 +17,7 @@ ETAPAS = {
     "indicadores": [("silver.atualizar_indicadores()", "silver.indicadores")],
     "cri": [("silver.atualizar_cri_informe()", "silver.cri_informe"),   # transações separadas:
             ("silver.atualizar_cri_serie()", "silver.cri_serie")],       # consultas mais curtas
+    "carteira": [("silver.atualizar_carteira()", "silver.carteira_contratos + silver.carteira_parcelas")],
 }
 
 

@@ -621,4 +621,33 @@ Teste em banco Postgres vazio: etapa `sql` criou as 3 camadas e as 11 tabelas, t
 
 Testado em Postgres local com psycopg 3 e psycopg2.
 
-**Pendente:** reaplicar `03_cri.sql` e rodar `silver` e `carteira`.
+**R5 — silver e carteira:** `aplicar_sql 03_cri.sql` + `python -m src.pipeline silver carteira`
+
+```
+[OK]   silver.atualizar_indicadores()   |   7.069 | 2,8 s
+[OK]   silver.atualizar_cri_informe()   |  74.599 | 31,1 s
+[OK]   silver.atualizar_cri_serie()     | 142.921 | 36,0 s
+Carteira: 5.000 contratos | 239.904 parcelas | em aberto R$ 51,7 mi | vencida R$ 2,3 mi (4,5%)
+[OK]   gravado em bronze.carteira_contratos_raw e bronze.carteira_parcelas_raw   (85,7 s)
+```
+
+Com a divisão em duas transações, cada etapa da silver da CVM terminou em ~30 s e sem perda de conexão.
+
+✅ **Reconstrução concluída.** Banco recriado do zero a partir do repositório, com dados atualizados (CVM até a última referência publicada, INCC de nov/2026).
+
+## 07/12/2026 — Passo 9: silver da carteira
+
+- Script: [`sql/02_silver/05_carteira.sql`](../sql/02_silver/05_carteira.sql) — `silver.carteira_contratos` (safra, % pró-soluto, comprometimento de renda, fase da obra) e `silver.carteira_parcelas` (dias de atraso, faixa de aging, encargos, saldo em aberto). `perfil_risco` não é levado para a silver: é parâmetro da simulação, não informação que a área teria.
+- Testes: [`sql/99_checks/07_silver_carteira.sql`](../sql/99_checks/07_silver_carteira.sql) — reconciliação bronze × silver e regras de consistência.
+- Pipeline: a etapa `carteira` agora gera a bronze e já atualiza a silver.
+
+**Bugs do gerador encontrados pelos testes de consistência (teste local):**
+
+| teste | resultado | causa | correção |
+|---|---|---|---|
+| `vencida_sem_atraso` | 15 | parcelas que vencem **na** data-base marcadas como vencidas com 0 dia de atraso | parcela que vence na data-base fica `a_vencer` |
+| `pagamento_futuro` | 129 | regularizações e pagamentos com poucos dias de atraso caindo **depois** da data-base | se o pagamento cairia após a data-base, a parcela fica em atraso na posição |
+
+Após a correção, todos os testes zerados e reconciliação bronze × silver exata (contratos, parcelas e valor). O resumo da carteira muda um pouco: a carteira precisa ser gerada de novo.
+
+**Pendente:** aplicar `05_carteira.sql`, regenerar a carteira e rodar os testes no Supabase.

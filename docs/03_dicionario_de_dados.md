@@ -136,3 +136,28 @@ Contratos de pró-soluto sintéticos. Gerador: [`src/geracao/carteira_sintetica.
 | `data_pagamento`, `valor_pago` | date, numeric | Pagamento (com multa e juros se em atraso) |
 | `status` | text | paga, paga_em_atraso, antecipada, vencida, a_vencer, cancelada |
 | `data_base` | date | Posição da carteira |
+
+## silver.carteira_contratos
+
+Contratos da bronze (sem `perfil_risco`, ver D38) mais:
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `safra` | date | Mês da venda |
+| `pct_pro_soluto` | numeric | Pró-soluto / valor do imóvel |
+| `comprometimento_renda` | numeric | Parcela original / renda familiar |
+| `fase_obra` | text | `obra` (chaves após a data-base) ou `pos_chaves` |
+
+## silver.carteira_parcelas
+
+Parcelas da bronze mais:
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `mes_vencimento`, `mes_pagamento` | date | Mês de vencimento e de pagamento |
+| `encargos_atraso` | numeric | Multa + juros pagos (valor pago − valor corrigido) |
+| `dias_atraso` | integer | Pagas: dias entre vencimento e pagamento; vencidas: dias até a data-base |
+| `faixa_aging` | text | Só vencidas: 1-30, 31-60, 61-90, 91-180, 181-360, >360 |
+| `em_aberto` | boolean | Vencida ou a vencer na data-base |
+
+**Carga:** `select silver.atualizar_carteira();` · Script: [`sql/02_silver/05_carteira.sql`](../sql/02_silver/05_carteira.sql)
