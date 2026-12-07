@@ -36,7 +36,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [x] Silver: CRIs tipados, deduplicados e com taxa decomposta (>99% do saldo)
 - [x] Geração da carteira sintética (5.000 contratos, ~240 mil parcelas)
 - [x] Pipeline de reconstrução completa (`src/pipeline.py`)
-- [ ] Silver: carteira — 🔄 em andamento
+- [x] Silver: carteira (aging, atraso, encargos, safra)
 - [ ] Camada gold: aging, inadimplência por safra, curva de recebimento, painel CRI
 - [ ] Modelagem da curva de recebimento (Python)
 - [ ] Comparação de captações (Excel)

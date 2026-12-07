@@ -662,4 +662,10 @@ Após a correção, todos os testes zerados e reconciliação bronze × silver e
 
 `silver.atualizar_carteira()` → 5.000 contratos e 239.820 parcelas em 11,2 s (etapa completa: 97,6 s).
 
-**Pendente:** testes de consistência no Supabase.
+**Testes de consistência no Supabase:** todos 0.
+
+| vencida_sem_atraso | vencida_sem_faixa | a_vencer_ja_vencida | paga_sem_data | pagamento_futuro | encargo_sem_atraso |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+
+✅ Passo concluído: silver da carteira validada. **Camada silver completa** (indicadores, CRIs e carteira).

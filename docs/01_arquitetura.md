@@ -28,7 +28,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 | bronze | `carteira_contratos_raw`, `carteira_parcelas_raw` | ✅ 5.000 contratos, ~240 mil parcelas |
 | silver | `series_bcb`, `indicadores` + função `atualizar_indicadores()` | ✅ 5 séries, 7.055 linhas, testes aprovados |
 | silver | `cri_informe`, `cri_serie` + função `atualizar_cri()` | ✅ 73.501 informes, 140.674 séries, taxa válida em >99% do saldo |
-| silver | `carteira_contratos`, `carteira_parcelas` + função `atualizar_carteira()` | 🔄 script pronto e testado localmente |
+| silver | `carteira_contratos`, `carteira_parcelas` + função `atualizar_carteira()` | ✅ 5.000 contratos, 239.820 parcelas, testes zerados |
 | gold | `vw_aging_carteira`, `vw_inadimplencia_safra`, `vw_curva_recebimento`, `vw_painel_cri` | ⏳ |
 
 ## Conexão
