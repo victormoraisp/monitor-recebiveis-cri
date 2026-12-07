@@ -650,4 +650,16 @@ Com a divisão em duas transações, cada etapa da silver da CVM terminou em ~30
 
 Após a correção, todos os testes zerados e reconciliação bronze × silver exata (contratos, parcelas e valor). O resumo da carteira muda um pouco: a carteira precisa ser gerada de novo.
 
-**Pendente:** aplicar `05_carteira.sql`, regenerar a carteira e rodar os testes no Supabase.
+**Execução no Supabase:** `aplicar_sql 05_carteira.sql` + `python -m src.pipeline carteira`
+
+| Indicador | Valor |
+|---|---|
+| Contratos / parcelas | 5.000 / 239.820 |
+| Ativos / quitados / distratados | 74,6% / 18,0% / 7,3% |
+| Carteira em aberto | R$ 52,5 mi |
+| Vencida | R$ 2,2 mi (4,2%) |
+| Aging do vencido (R$ mi) | 1–30: 0,36 · 31–60: 0,29 · 61–90: 0,22 · 91–180: 0,46 · 181–360: 0,42 · >360: 0,44 |
+
+`silver.atualizar_carteira()` → 5.000 contratos e 239.820 parcelas em 11,2 s (etapa completa: 97,6 s).
+
+**Pendente:** testes de consistência no Supabase.
