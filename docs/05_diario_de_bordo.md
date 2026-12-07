@@ -587,4 +587,18 @@ Como todo o banco está versionado em scripts idempotentes (D5, D13, D20, D25, D
 
 Teste em banco Postgres vazio: etapa `sql` criou as 3 camadas e as 11 tabelas, todas com RLS, em 0,3 s; segunda execução sem erro (idempotente).
 
-**Pendente:** criar o novo projeto no Supabase, ajustar o `.env` (Session pooler), resolver o bloqueio do pandas e rodar o pipeline.
+**R1 — novo projeto:** criado no Supabase (região São Paulo), `.env` com Session pooler. `python src/test_conexao.py` → `PostgreSQL 17.12 · Camadas: (nenhuma ainda) · Conexão OK`.
+
+**R2 — estrutura e Banco Central:** `python -m src.pipeline sql bcb`
+
+```
+=== sql ===            8 scripts aplicados em 23,1 s
+=== bcb ===
+[OK]    433 | IPCA - variação % mensal        |    94 registros
+[OK]     12 | CDI - % ao dia                  |  1991 registros
+[OK]     11 | Selic efetiva (over) - % ao dia |  1991 registros
+[OK]    432 | Selic meta (Copom) - % ao ano   |  2898 registros
+[OK]    192 | INCC-M - variação % mensal      |    95 registros   (INCC de nov/2026 já publicado)
+```
+
+**Pendente:** resolver o bloqueio do pandas pelo Windows e rodar `cvm`, `silver` e `carteira`.
