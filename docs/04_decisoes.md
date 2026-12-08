@@ -53,3 +53,4 @@
 | D49 | 08/12/2026 | Materialized views com prefixo `mv_` e views comuns `vw_` por cima | O Navegador do Power BI (PostgreSQL) não exibe materialized views; os nomes `vw_*` continuam valendo para todo o consumo |
 | D50 | 08/12/2026 | Power BI com carregamento sequencial (1 tabela, até 2 avaliações simultâneas) | O Session pooler do plano gratuito aceita 15 conexões; o carregamento paralelo padrão estoura o limite |
 | D51 | 08/12/2026 | KPIs do Power BI como medidas DAX sobre `vw_aging_carteira`, não colunas da `vw_kpis_carteira` | Uma visão de linha única não responde a filtros; medidas recalculam por UF, fase da obra e empreendimento |
+| D52 | 08/12/2026 | Percentuais agregados no Power BI sempre como razão de somas (`DIVIDE(SUM(num), SUM(den))`) | Somar ou tirar média de percentuais de grupos de tamanhos diferentes distorce o resultado |

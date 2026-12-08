@@ -787,3 +787,9 @@ Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 fai
 - Gráfico de colunas: saldo vencido e PDD por faixa de atraso (sem "a vencer"), faixas ordenadas por `ordem_faixa`.
 - Medidas DAX em `gold vw_aging_carteira`: `Saldo Aberto`, `Saldo Vencido` (CALCULATE, faixa ≠ a vencer), `% Vencido`, `Saldo Over 90` (CALCULATE, ordem_faixa ≥ 4), `% Over 90`, `PDD`, `% PDD`.
 - Cartões trocados de colunas da `vw_kpis_carteira` para as medidas: assim respondem às segmentações de UF e fase da obra (D51). Distrato segue com o total da carteira.
+
+**Página Safras:**
+
+- Gráfico de linhas: curva ever 90 por meses de vida, uma linha por ano de safra.
+- Medida `% Ever 90 Safra = DIVIDE(SUM(saldo_ever90), SUM(valor_safra))`: somar `pct_ever90` das safras mensais inflaria o percentual anual; a razão de somas dá a média ponderada correta (D52).
+- Matriz safra × 6/12/24/36 meses com formatação condicional (verde → vermelho).
