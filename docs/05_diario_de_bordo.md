@@ -885,3 +885,16 @@ Teste local (R$ mil):
 | 2028-06 | projetado | 1.267 | — | 1.154 | 0,910 |
 
 Nos meses projetados a razão é exatamente a taxa de recebimento (0,91). Nos realizados, recebido acima do previsto reflete quitações antecipadas e recuperação de atrasos, que entram no caixa do mês do pagamento.
+
+**Página Mercado CRI — investigação de saldo:**
+
+Saldo total por mês (`gold.vw_painel_cri`, R$ bi): estável entre 114 e 138 em 2024, **248 em dez/2024 e 251 em jan/2025**, volta a 143 em fev/2025; e salto de 170 para **196 em set/2026**, com atraso indo de 11 para **26 e 31**.
+
+| caso | evidência | leitura |
+|---|---|---|
+| BRIMWLCRICO0 (Sênior, série 1) | saldo de **0,11 → 109,11 bi** em dez/2024, mesma quantidade (100 mil certificados), volta depois | erro de unidade na fonte (~×1.000) |
+| séries BRBSCS (Brazilian Securities) | em set/2026 saem de **0,00 para 1–4 bi** com **4 a 16 certificados** (R$ 100–300 mi por certificado); número de série e classe mudam entre meses | erro de preenchimento |
+
+**Revisão de premissa (passo 7, D31):** as séries BRBSCS subordinadas com IGP-M + 32% a 77% foram lidas como "subordinadas legítimas". Com o saldo saindo do zero e o valor unitário fora da realidade, a leitura mais provável passa a ser **erro de preenchimento**, inclusive da taxa. A regra `taxa_valida` (spread 0–100%) segue válida; essas séries agora saem das análises pela regra de saldo abaixo.
+
+**Tratamento (D57):** `gold.vw_cri_serie_consistencia` marca a série-mês com saldo > R$ 500 mi como inconsistente quando (a) o saldo passa de 20× a mediana da própria série ou (b) o valor por certificado passa de R$ 50 mi. `vw_painel_cri` e `vw_referencia_captacao` usam só séries consistentes; o painel ganha `series_excluidas` e `saldo_excluido`. Testado em Postgres local com casos iguais aos encontrados (salto ×1.000, valor unitário de R$ 200 mi, série grande legítima mantida). Conferência: bloco 8 de [`sql/99_checks/08_gold.sql`](../sql/99_checks/08_gold.sql).

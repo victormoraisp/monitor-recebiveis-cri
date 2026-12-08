@@ -16,6 +16,26 @@ select data_referencia, informes
 from n
 where informes >= 0.5 * (select max(informes) from n);
 
+-- 0b) Consistência do saldo das séries (D57) -------------------------
+-- Série-mês com saldo > R$ 500 mi marcada como inconsistente quando:
+--   (a) saldo > 20x a mediana da própria série (ex.: BRIMWLCRICO0, de 0,11 para 109 bi), ou
+--   (b) valor por certificado > R$ 50 mi (ex.: séries BRBSCS com R$ 1-4 bi e 4 a 16 certificados).
+create or replace view gold.vw_cri_serie_consistencia as
+with mediana as (
+    select cnpj_emissora, codigo_certificado, classe, numero_serie, codigo_cetip,
+           percentile_cont(0.5) within group (order by valor_certificados) as saldo_mediano_serie
+    from silver.cri_serie
+    group by 1, 2, 3, 4, 5
+)
+select s.*,
+       m.saldo_mediano_serie,
+       coalesce(s.valor_certificados > 5e8
+                and (s.valor_certificados > 20 * coalesce(m.saldo_mediano_serie, 0)
+                     or s.valor_certificados / nullif(s.quantidade_certificados, 0) > 5e7),
+                false) as saldo_inconsistente
+from silver.cri_serie s
+join mediana m using (cnpj_emissora, codigo_certificado, classe, numero_serie, codigo_cetip);
+
 -- 1) Painel de séries ------------------------------------------------
 drop materialized view if exists gold.mv_painel_cri cascade;      -- remove também a view vw_painel_cri
 do $$ begin                                   -- versão antiga: vw_painel_cri era materialized view
@@ -28,22 +48,24 @@ create materialized view gold.mv_painel_cri as
 select data_referencia,
        classe,
        indexador,
-       count(*)                                                          as series,
-       count(distinct codigo_certificado)                                as certificados,
-       sum(valor_certificados)                                           as saldo,
-       sum(valor_certificados) filter (where em_atraso)                  as saldo_em_atraso,
-       round(sum(valor_certificados) filter (where em_atraso)
-             / nullif(sum(valor_certificados), 0), 6)                    as pct_saldo_em_atraso,
-       count(*) filter (where taxa_valida)                               as series_taxa_valida,
+       count(*) filter (where not saldo_inconsistente)                   as series,
+       count(distinct codigo_certificado) filter (where not saldo_inconsistente) as certificados,
+       sum(valor_certificados) filter (where not saldo_inconsistente)    as saldo,
+       sum(valor_certificados) filter (where em_atraso and not saldo_inconsistente) as saldo_em_atraso,
+       round(sum(valor_certificados) filter (where em_atraso and not saldo_inconsistente)
+             / nullif(sum(valor_certificados) filter (where not saldo_inconsistente), 0), 6) as pct_saldo_em_atraso,
+       count(*) filter (where taxa_valida and not saldo_inconsistente)   as series_taxa_valida,
        percentile_cont(0.5) within group (order by spread_aa)
-           filter (where taxa_valida)                                    as spread_mediano,
+           filter (where taxa_valida and not saldo_inconsistente)        as spread_mediano,
        percentile_cont(0.25) within group (order by spread_aa)
-           filter (where taxa_valida)                                    as spread_p25,
+           filter (where taxa_valida and not saldo_inconsistente)        as spread_p25,
        percentile_cont(0.75) within group (order by spread_aa)
-           filter (where taxa_valida)                                    as spread_p75,
-       sum(valor_certificados * spread_aa) filter (where taxa_valida)
-           / nullif(sum(valor_certificados) filter (where taxa_valida), 0) as spread_ponderado
-from silver.cri_serie
+           filter (where taxa_valida and not saldo_inconsistente)        as spread_p75,
+       sum(valor_certificados * spread_aa) filter (where taxa_valida and not saldo_inconsistente)
+           / nullif(sum(valor_certificados) filter (where taxa_valida and not saldo_inconsistente), 0) as spread_ponderado,
+       count(*) filter (where saldo_inconsistente)                       as series_excluidas,
+       sum(valor_certificados) filter (where saldo_inconsistente)        as saldo_excluido
+from gold.vw_cri_serie_consistencia
 where data_referencia in (select data_referencia from gold.vw_cri_meses_completos)
 group by data_referencia, classe, indexador
 with no data;
@@ -112,10 +134,11 @@ spreads as (
            percentile_cont(0.25) within group (order by s.spread_aa)                 as spread_p25,
            percentile_cont(0.50) within group (order by s.spread_aa)                 as spread_mediano,
            percentile_cont(0.75) within group (order by s.spread_aa)                 as spread_p75
-    from silver.cri_serie s, ultimo u
+    from gold.vw_cri_serie_consistencia s, ultimo u
     where s.data_referencia = u.ref
       and s.classe = 'Sênior'
       and s.taxa_valida
+      and not s.saldo_inconsistente
       and s.indexador in ('IPCA', 'CDI')
       and coalesce(s.percentual_cdi, 100) = 100
     group by s.indexador

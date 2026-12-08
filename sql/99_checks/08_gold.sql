@@ -47,3 +47,12 @@ select data_referencia, informes, informes_excluidos,
        round(creditos_total / 1e9, 2)     as creditos_considerados_bi
 from gold.vw_cri_lastro
 order by data_referencia;
+
+-- 8) Séries excluídas por saldo inconsistente (D57)
+select data_referencia, sum(series_excluidas) as series_excluidas,
+       round(sum(saldo_excluido) / 1e9, 1) as saldo_excluido_bi,
+       round(sum(saldo) / 1e9, 1) as saldo_considerado_bi,
+       round(sum(saldo_em_atraso) / 1e9, 1) as atraso_bi
+from gold.vw_painel_cri
+group by 1
+order by 1;
