@@ -775,3 +775,8 @@ Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 fai
 - Erro: `O certificado remoto é inválido, de acordo com o procedimento de validação` — o certificado do Supabase é emitido por uma autoridade própria, que o Windows não reconhece.
 - Solução: baixar o certificado em **Database → Settings → SSL Configuration → Download certificate** e instalar em **Usuário Atual → Autoridades de Certificação Raiz Confiáveis**; reabrir o Power BI. (Na 1ª tentativa o repositório foi escolhido automaticamente e o erro continuou.)
 - Resultado: Navegador aberto com as visões da gold.
+
+**Carga das 7 visões:** falhou com `(EMAXCONNSESSION) max clients reached in session mode - max clients are limited to pool_size: 15` — o Power BI abre várias conexões em paralelo e excede o limite do Session pooler no plano gratuito.
+
+- Solução: **Opções → Arquivo atual → Carregamento de Dados → Carregamento paralelo de tabelas: Um** e **Global → Carregamento de Dados → Número máximo de avaliações simultâneas: 2** (D50).
+- Resultado: as 7 visões carregadas.
