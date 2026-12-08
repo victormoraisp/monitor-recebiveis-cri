@@ -45,6 +45,13 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [ ] Testes de qualidade e automação
 - [ ] Relatório de achados
 
+## Pendências
+
+| # | Item | Próximo passo |
+|---|---|---|
+| P1 | Planilha de captações com taxas reais | `python -m src.excel.comparacao_captacoes` e conferir a aba Comparativo (passo 11.1) |
+| P2 | Power Pivot da carteira | ativar o suplemento Power Pivot, criar `excel/carteira_power_pivot.xlsx` e seguir [`excel/power_pivot.md`](excel/power_pivot.md) (passo 12.2) |
+
 ## Estrutura
 
 ```

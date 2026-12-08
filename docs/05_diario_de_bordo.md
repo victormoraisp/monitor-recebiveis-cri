@@ -760,4 +760,6 @@ Reaplicação do script e nova atualização sem erro (idempotente).
 
 Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 faixas.
 
-**Pendente:** exportar a base e montar o modelo no Excel.
+**Exportação no computador local:** `python -m src.excel.exportar_base_powerpivot` → fParcelas 239.820 · dContratos 5.000 · dFaixa 7 · dCalendario 4.017.
+
+**Status:** montagem do modelo no Excel adiada a pedido (ver Pendências no README).
