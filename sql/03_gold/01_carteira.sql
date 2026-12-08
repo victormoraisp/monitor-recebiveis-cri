@@ -141,7 +141,7 @@ create index if not exists ix_mv_inad_safra on gold.mv_inadimplencia_safra (safr
 create view gold.vw_inadimplencia_safra as select * from gold.mv_inadimplencia_safra;
 
 -- 4) Curva de recebimento --------------------------------------------
--- Até a data-base: previsto (vencimentos) x recebido (pagamentos).
+-- Até a data-base: previsto (vencimentos ainda a receber) x recebido (pagamentos).
 -- Depois: projetado = a vencer x taxa histórica de recebimento das parcelas
 -- vencidas há mais de 180 dias (já "maduras").
 drop materialized view if exists gold.mv_curva_recebimento cascade;      -- remove também a view vw_curva_recebimento
@@ -159,9 +159,14 @@ taxa as (
     from silver.carteira_parcelas p, params pr
     where p.data_vencimento <= pr.data_base - 180
 ),
-previsto as (
-    select mes_vencimento as mes, sum(valor_corrigido) as valor_previsto
-    from silver.carteira_parcelas
+previsto as (   -- o que ainda estava a receber no vencimento (D56):
+                -- sem parcelas antecipadas (dinheiro já entrou antes) e sem
+                -- parcelas canceladas por distrato antes de vencer
+    select p.mes_vencimento as mes, sum(p.valor_corrigido) as valor_previsto
+    from silver.carteira_parcelas p
+    join silver.carteira_contratos c using (id_contrato)
+    where p.status <> 'antecipada'
+      and not (p.status = 'cancelada' and p.data_vencimento > c.data_distrato)
     group by 1
 ),
 recebido as (

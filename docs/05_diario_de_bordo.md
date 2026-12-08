@@ -870,3 +870,18 @@ RETURN IF(SafrasNaIdade >= 1 * SafrasNoAno,
           DIVIDE(SUM('gold vw_inadimplencia_safra'[saldo_ever90]),
                  SUM('gold vw_inadimplencia_safra'[valor_safra])))
 ```
+
+**Página Recebimento — ajustes de visual:** previsto movido do eixo secundário para o principal (escalas diferentes faziam a linha parecer abaixo do recebido), rótulos de dados desligados, séries renomeadas (Recebido, Projetado, Previsto), eixo em R$ milhões.
+
+**Correção na gold (D56):** com a escala única, o previsto ficava ~20% acima do projetado, e não os ~9% esperados pela taxa de recebimento. Causa: `valor_previsto` somava **todas** as parcelas do mês, inclusive as **canceladas por distrato antes do vencimento** e as **já pagas antecipadamente**. Novo conceito: previsto = o que ainda estava a receber no vencimento.
+
+Teste local (R$ mil):
+
+| mês | tipo | previsto | recebido | projetado | razão |
+|---|---|---|---|---|---|
+| 2025-01 | realizado | 1.293 | 1.545 | — | 1,195 |
+| 2026-06 | realizado | 1.880 | 1.797 | — | 0,956 |
+| 2026-11 | projetado | 1.903 | — | 1.732 | 0,910 |
+| 2028-06 | projetado | 1.267 | — | 1.154 | 0,910 |
+
+Nos meses projetados a razão é exatamente a taxa de recebimento (0,91). Nos realizados, recebido acima do previsto reflete quitações antecipadas e recuperação de atrasos, que entram no caixa do mês do pagamento.
