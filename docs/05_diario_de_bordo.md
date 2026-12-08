@@ -916,3 +916,19 @@ Saldo total por mês (`gold.vw_painel_cri`, R$ bi): estável entre 114 e 138 em 
 **Página Mercado CRI — revisão de valor:** a composição do lastro (com "Outros" como maior fatia) não responde a nenhuma pergunta da área. Ajustes de visual também registrados: eixos Y com valores; hierarquia de datas mantida no gráfico de atraso (trimestre/ano suaviza a oscilação mensal); no lastro, a agregação anual somava saldos de 12 meses (estoque) — evitado.
 
 **Nova visão (D58):** `gold.vw_cri_inadimplencia_lastro` — cada informe classificado pelo **lastro predominante** (categoria de crédito de maior valor) e cálculo de `% não pagos` e `% over 90` (não pagos há mais de 90 dias ÷ a vencer + não pagos), com as regras D53 e D54. Objetivo: comparar a carteira de pró-soluto (% over 90 de 2,50%) com os lastros de CRI de **incorporação** e **aquisição de imóveis**, os mais parecidos com o pró-soluto. Conferência: bloco 9 de [`sql/99_checks/08_gold.sql`](../sql/99_checks/08_gold.sql). Testado em Postgres local (incluindo correção de nome de coluna ambíguo com `silver.cri_informe.tipo_lastro`).
+
+**Resultado no Supabase (out/2026):**
+
+| lastro predominante | informes | carteira (R$ bi) | % não pagos | % over 90 |
+|---|---|---|---|---|
+| Sem informação | 1.135 | 112,4 | 3,63 | 2,97 |
+| Outros | 359 | 45,0 | 0,57 | 0,45 |
+| Aquisição de imóveis | 405 | 41,6 | 1,68 | 1,68 |
+| **Incorporação** | 271 | 27,5 | 5,16 | **4,75** |
+| Multipropriedade | 33 | 12,5 | 0,19 | 0,05 |
+| Aluguéis | 100 | 10,4 | 0,02 | 0,02 |
+| Home equity | 95 | 7,1 | 3,05 | 2,24 |
+| Loteamento | 47 | 3,4 | 0,45 | 0,22 |
+| *Carteira de pró-soluto (referência)* | | *0,05* | | ***2,50*** |
+
+**Leitura:** a carteira de pró-soluto (2,50% over 90) fica entre os lastros de **aquisição de imóveis** (1,68% — em geral financiamentos com alienação fiduciária do imóvel pronto) e de **incorporação** (4,75% — recebíveis de obra, mais arriscados). Aluguéis e multipropriedade quase não têm atraso. Quase metade dos informes (1.135) não preenche a natureza dos créditos ("Sem informação"); o grupo fica fora do gráfico e é citado no texto da página.
