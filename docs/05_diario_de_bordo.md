@@ -837,3 +837,22 @@ Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 fai
 | 2026-10 | 148,39 | 148,39 | 45,65 | 41,80 |
 
 **Correção de registro:** o total **é igual** à soma das categorias — a explicação anotada antes ("total maior que a soma das categorias") estava errada. A diferença em relação aos ~R$ 62 bi do perfil do passo 7 vem de outro motivo: aquele perfil usou a referência out/2026 quando a CVM ainda não tinha recebido todos os informes do mês (mesmo fenômeno que levou à D54). Pela mesma razão, a leitura "aquisição de imóveis ≈ 59% do lastro" do passo 7 não vale: com o mês completo, aquisição de imóveis é ~28% e "outros" ~31% (out/2026).
+
+**Página Captação** (`gold.vw_referencia_captacao`, CRI sênior, último mês completo da CVM):
+
+| indexador | spread p25 | spread mediano | spread p75 | indexador % a.a. | custo total % a.a. |
+|---|---|---|---|---|---|
+| CDI | 2,00 | 3,50 | 4,62 | 13,65 | 17,63 |
+| IPCA | 7,64 | 9,30 | 11,00 | 4,63 (12 meses) | 14,36 |
+
+Linha de total desligada (somar spreads não tem significado).
+
+**Planilha de captações atualizada com essas taxas** (pendência P1): IPCA 12m 4,63% · CDI 13,65% · CRI IPCA+ 9,30% · CRI CDI+ 3,50% · dívida CDI+ 2,80% (premissa). 1.539 fórmulas, 0 erros.
+
+| Estrutura | Custo efetivo a.a. | Custo real a.a. | Equivalente CDI+ | VPL a CDI (R$ mi) | Ranking |
+|---|---|---|---|---|---|
+| CRI IPCA+ | 15,37% | 10,26% | 1,51% | −3,9 | 1 |
+| Dívida bancária CDI+ | 18,03% | 12,80% | 3,85% | −9,2 | 2 |
+| CRI CDI+ | 18,74% | 13,49% | 4,48% | −10,8 | 3 |
+
+Diferença entre a mais cara e a mais barata: 338 bps a.a. Na aba Cenários, a dívida bancária só passa a ser a mais barata com CDI em 10–11,5% e IPCA a partir de 4–6%.

@@ -26,13 +26,13 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 ARQUIVO = Path("excel/comparacao_captacoes.xlsx")
 
 # Taxas de referência (usadas com --sem-banco ou se a gold não responder).
-# Medianas de CRI sênior em out/2026 registradas no diário de bordo (passo 7).
+# Valores de gold.vw_referencia_captacao em 08/12/2026 (diário de bordo, passo 13).
 REFERENCIA = {
     "referencia_cvm": "2026-10-01",
-    "spread_ipca": 0.0950, "spread_cdi": 0.0350,
-    "ipca_12m": 0.0450, "cdi_aa": 0.1365,
-    "data_ipca": "estimativa", "data_cdi": "estimativa",
-    "origem": "valores de referência do script (sem conexão ao banco)",
+    "spread_ipca": 0.0930, "spread_cdi": 0.0350,
+    "ipca_12m": 0.0463, "cdi_aa": 0.1365,
+    "data_ipca": "out/2026", "data_cdi": "nov/2026",
+    "origem": "gold.vw_referencia_captacao em 08/12/2026 (valores fixados no script)",
 }
 
 # ---------------------------------------------------------------------------
