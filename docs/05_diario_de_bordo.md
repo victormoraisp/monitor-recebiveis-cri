@@ -793,3 +793,18 @@ Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 fai
 - Gráfico de linhas: curva ever 90 por meses de vida, uma linha por ano de safra.
 - Medida `% Ever 90 Safra = DIVIDE(SUM(saldo_ever90), SUM(valor_safra))`: somar `pct_ever90` das safras mensais inflaria o percentual anual; a razão de somas dá a média ponderada correta (D52).
 - Matriz safra × 6/12/24/36 meses com formatação condicional (verde → vermelho).
+
+**Páginas Recebimento e Mercado CRI:** curva previsto × recebido × projetado (2024–2028); saldo por indexador (área), `% Saldo em Atraso` por classe (medida), spread mediano sênior (IPCA+ e CDI+, em pontos percentuais) e composição do lastro.
+
+**Problema de qualidade encontrado pelo gráfico de lastro:** salto para ~R$ 15 trilhões em "outros créditos" em ago/2025 e ~R$ 1 tri de set a dez/2025. Investigação (`silver.cri_informe` × saldo das séries):
+
+| ref. | certificado | securitizadora | outros (R$ bi) | saldo dos certificados (R$ bi) |
+|---|---|---|---|---|
+| 2025-08 | BRAPCSCRII38 | OPEA Securitizadora | 435,12 | 0,0229 |
+| 2025-08 | BRAPCSCRI812 | OPEA Securitizadora | 435,12 | 0,0143 |
+| 2025-11 | BRAPCSCRIIO4 | OPEA Securitizadora | 435,12 | 0,1157 |
+| … | (vários CRIs da mesma securitizadora, mesmo valor) | | | |
+
+**Leitura:** o mesmo valor de R$ 435,12 bi repetido em vários CRIs e meses — provável total da securitizadora preenchido no campo de cada CRI. Erro de preenchimento na fonte.
+
+**Tratamento (D53):** a silver continua fiel à fonte; `gold.vw_cri_lastro` exclui informes com créditos acima de R$ 1 bi **e** de 20× o saldo dos certificados no mês, e expõe `informes_excluidos` e `creditos_excluidos` para transparência. Conferência: bloco 7 de [`sql/99_checks/08_gold.sql`](../sql/99_checks/08_gold.sql). Testado em Postgres local.

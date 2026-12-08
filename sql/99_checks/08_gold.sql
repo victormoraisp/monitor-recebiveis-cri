@@ -40,3 +40,10 @@ from gold.vw_painel_cri
 where data_referencia = (select max(data_referencia) from gold.vw_painel_cri)
 group by classe
 order by saldo_bi desc;
+
+-- 7) Informes excluídos da vw_cri_lastro pela regra de consistência (D53)
+select data_referencia, informes, informes_excluidos,
+       round(creditos_excluidos / 1e9, 2) as creditos_excluidos_bi,
+       round(creditos_total / 1e9, 2)     as creditos_considerados_bi
+from gold.vw_cri_lastro
+order by data_referencia;

@@ -54,3 +54,4 @@
 | D50 | 08/12/2026 | Power BI com carregamento sequencial (1 tabela, até 2 avaliações simultâneas) | O Session pooler do plano gratuito aceita 15 conexões; o carregamento paralelo padrão estoura o limite |
 | D51 | 08/12/2026 | KPIs do Power BI como medidas DAX sobre `vw_aging_carteira`, não colunas da `vw_kpis_carteira` | Uma visão de linha única não responde a filtros; medidas recalculam por UF, fase da obra e empreendimento |
 | D52 | 08/12/2026 | Percentuais agregados no Power BI sempre como razão de somas (`DIVIDE(SUM(num), SUM(den))`) | Somar ou tirar média de percentuais de grupos de tamanhos diferentes distorce o resultado |
+| D53 | 08/12/2026 | Regra de consistência na gold: excluir informe com créditos > R$ 1 bi e > 20× o saldo dos certificados | Valores absurdos repetidos na fonte (R$ 435 bi em CRIs de até R$ 0,1 bi) distorciam o mercado inteiro; silver preserva o dado, gold aplica a regra e mostra o que excluiu |

@@ -3,7 +3,7 @@
 -- Camada gold do mercado de CRI e da referência de custo de captação.
 --   gold.mv_painel_cri           (materialized view) saldo, atraso e spread por mês, classe e indexador
 --   gold.vw_painel_cri           (view)              leitura da materialized view (Power BI, D49)
---   gold.vw_cri_lastro           (view)              natureza do lastro e inadimplência da carteira dos CRIs
+--   gold.vw_cri_lastro           (view)              natureza do lastro e inadimplência (sem informes inconsistentes, D53)
 --   gold.vw_referencia_captacao  (view)              custo de captação via CRI sênior x CDI/IPCA atuais
 -- =============================================================
 
@@ -43,27 +43,50 @@ create index if not exists ix_mv_painel_cri on gold.mv_painel_cri (data_referenc
 create view gold.vw_painel_cri as select * from gold.mv_painel_cri;
 
 -- 2) Lastro e inadimplência da carteira dos CRIs ---------------------
-create or replace view gold.vw_cri_lastro as
+-- Regra de qualidade (D53): informe inconsistente quando os créditos declarados
+-- passam de R$ 1 bi E de 20x o saldo dos certificados do CRI no mês
+-- (ex.: OPEA informou R$ 435 bi em "outros" em vários CRIs de até R$ 0,1 bi).
+-- A silver mantém o dado da fonte; a gold exclui e informa a quantidade excluída.
+drop view if exists gold.vw_cri_lastro;
+create view gold.vw_cri_lastro as
+with saldo as (
+    select codigo_certificado, data_referencia, sum(valor_certificados) as saldo_series
+    from silver.cri_serie
+    group by 1, 2
+),
+base as (
+    select i.*,
+           coalesce(i.creditos_natureza_economica > 1e9
+                    and i.creditos_natureza_economica > 20 * coalesce(s.saldo_series, 0), false) as inconsistente
+    from silver.cri_informe i
+    left join saldo s using (codigo_certificado, data_referencia)
+)
 select data_referencia,
-       count(*)                                         as informes,
-       sum(creditos_natureza_economica)                 as creditos_total,
-       sum(creditos_incorporacao_imobiliaria)           as incorporacao,
-       sum(creditos_aquisicao_imoveis)                  as aquisicao_imoveis,
-       sum(creditos_alugueis)                           as alugueis,
-       sum(creditos_loteamento)                         as loteamento,
-       sum(creditos_home_equity)                        as home_equity,
-       sum(creditos_multipropriedade)                   as multipropriedade,
-       sum(creditos_outros)                             as outros,
-       sum(a_vencer)                                    as a_vencer,
-       sum(nao_pagos)                                   as nao_pagos,
-       round(sum(nao_pagos) / nullif(sum(a_vencer) + sum(nao_pagos), 0), 6) as pct_nao_pagos,
-       sum(nao_pagos_ate30dias)                         as nao_pagos_ate30,
-       sum(nao_pagos_31a60dias) + sum(nao_pagos_61a90dias)                 as nao_pagos_31a90,
-       sum(nao_pagos_91a120dias) + sum(nao_pagos_121a150dias)
-         + sum(nao_pagos_151a180dias)                                      as nao_pagos_91a180,
-       sum(nao_pagos_181a360dias) + sum(nao_pagos_acima361dias)            as nao_pagos_acima180,
-       sum(pre_pagamentos)                              as pre_pagamentos
-from silver.cri_informe
+       count(*) filter (where not inconsistente)                              as informes,
+       sum(creditos_natureza_economica) filter (where not inconsistente)      as creditos_total,
+       sum(creditos_incorporacao_imobiliaria) filter (where not inconsistente) as incorporacao,
+       sum(creditos_aquisicao_imoveis) filter (where not inconsistente)       as aquisicao_imoveis,
+       sum(creditos_alugueis) filter (where not inconsistente)                as alugueis,
+       sum(creditos_loteamento) filter (where not inconsistente)              as loteamento,
+       sum(creditos_home_equity) filter (where not inconsistente)             as home_equity,
+       sum(creditos_multipropriedade) filter (where not inconsistente)        as multipropriedade,
+       sum(creditos_outros) filter (where not inconsistente)                  as outros,
+       sum(a_vencer) filter (where not inconsistente)                         as a_vencer,
+       sum(nao_pagos) filter (where not inconsistente)                        as nao_pagos,
+       round(sum(nao_pagos) filter (where not inconsistente)
+             / nullif(sum(a_vencer) filter (where not inconsistente)
+                      + sum(nao_pagos) filter (where not inconsistente), 0), 6) as pct_nao_pagos,
+       sum(nao_pagos_ate30dias) filter (where not inconsistente)              as nao_pagos_ate30,
+       sum(coalesce(nao_pagos_31a60dias, 0) + coalesce(nao_pagos_61a90dias, 0))
+           filter (where not inconsistente)                                   as nao_pagos_31a90,
+       sum(coalesce(nao_pagos_91a120dias, 0) + coalesce(nao_pagos_121a150dias, 0)
+           + coalesce(nao_pagos_151a180dias, 0)) filter (where not inconsistente) as nao_pagos_91a180,
+       sum(coalesce(nao_pagos_181a360dias, 0) + coalesce(nao_pagos_acima361dias, 0))
+           filter (where not inconsistente)                                   as nao_pagos_acima180,
+       sum(pre_pagamentos) filter (where not inconsistente)                   as pre_pagamentos,
+       count(*) filter (where inconsistente)                                  as informes_excluidos,
+       sum(creditos_natureza_economica) filter (where inconsistente)          as creditos_excluidos
+from base
 group by data_referencia;
 
 -- 3) Referência de custo de captação ---------------------------------
