@@ -64,7 +64,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [x] Pipeline de reconstrução completa (`src/pipeline.py`)
 - [x] Silver: carteira (aging, atraso, encargos, safra)
 - [x] Camada gold: aging, PDD, safra, curva de recebimento, painel CRI, referência de captação
-- [ ] Modelagem da curva de recebimento (Python)
+- [x] Curva de recebimento (previsto × recebido × projetado) — implementada em SQL na gold (`vw_curva_recebimento`)
 - [ ] Comparação de captações (Excel) — 🔄 em andamento
 - [ ] Power Pivot: modelo de dados, DAX e tabelas dinâmicas da carteira — 🔄 em andamento
 - [x] Painel Power BI publicado (5 páginas)
