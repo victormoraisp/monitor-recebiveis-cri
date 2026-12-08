@@ -944,3 +944,5 @@ Saldo total por mês (`gold.vw_painel_cri`, R$ bi): estável entre 114 e 138 em 
 ✅ Passo concluído: painel Power BI com 5 páginas (Carteira, Safras, Recebimento, Mercado CRI, Captação) e página de explicação.
 
 **Telas e design no repositório:** capturas das 5 páginas em `docs/img/` (exibidas no README); tema (`tema_relatorio.json`) e planos de fundo SVG de cada página em `powerbi/design/`. A logo da MRV não foi versionada (marca de terceiro).
+
+**Arquivo do painel:** `powerbi/monitor_recebiveis.pbix` versionado (commit `1197b24`). O arquivo guarda o endereço e o usuário da conexão, não a senha.
