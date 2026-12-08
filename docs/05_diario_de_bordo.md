@@ -898,3 +898,17 @@ Saldo total por mês (`gold.vw_painel_cri`, R$ bi): estável entre 114 e 138 em 
 **Revisão de premissa (passo 7, D31):** as séries BRBSCS subordinadas com IGP-M + 32% a 77% foram lidas como "subordinadas legítimas". Com o saldo saindo do zero e o valor unitário fora da realidade, a leitura mais provável passa a ser **erro de preenchimento**, inclusive da taxa. A regra `taxa_valida` (spread 0–100%) segue válida; essas séries agora saem das análises pela regra de saldo abaixo.
 
 **Tratamento (D57):** `gold.vw_cri_serie_consistencia` marca a série-mês com saldo > R$ 500 mi como inconsistente quando (a) o saldo passa de 20× a mediana da própria série ou (b) o valor por certificado passa de R$ 50 mi. `vw_painel_cri` e `vw_referencia_captacao` usam só séries consistentes; o painel ganha `series_excluidas` e `saldo_excluido`. Testado em Postgres local com casos iguais aos encontrados (salto ×1.000, valor unitário de R$ 200 mi, série grande legítima mantida). Conferência: bloco 8 de [`sql/99_checks/08_gold.sql`](../sql/99_checks/08_gold.sql).
+
+**Resultado da regra D57 no Supabase (R$ bi):**
+
+| ref. | séries excluídas | saldo excluído | saldo considerado | atraso |
+|---|---|---|---|---|
+| 2024-11 | 0 | — | 137,8 | 5,1 |
+| 2024-12 | 1 | 109,1 | 139,0 | 4,4 |
+| 2025-01 | 1 | 109,1 | 141,7 | 6,7 |
+| 2025-08 a 2026-08 | 1 por mês | 1,7–2,1 | 152–168 | 8,5–18,8 |
+| 2026-09 | 15 | 22,7 | 173,8 | 17,2 |
+| 2026-10 | 14 | 20,0 | 174,4 | 17,1 |
+
+- Saldo do mercado agora cresce de forma contínua (114 → 174 bi), sem os saltos.
+- **Ponto em aberto:** o saldo em atraso ainda oscila em meses isolados (ex.: 18,8 bi em dez/2025 e 8,8 bi em jan/2026) e sobe para ~17 bi em set–out/2026. Pode ser série grande entrando e saindo do status "em atraso" (comportamento real) ou preenchimento residual abaixo dos limites da regra. Mantido como está e sinalizado no texto da página; candidato a revisão futura.
