@@ -2,7 +2,21 @@
 
 Projeto de dados que simula a rotina de uma área de **Operações Financeiras** de uma incorporadora: monitoramento da carteira de recebíveis, inadimplência, curva de recebimento, comparação de estruturas de captação e acompanhamento de CRIs do mercado.
 
-> 🚧 Em construção — acompanhe no [diário de bordo](docs/05_diario_de_bordo.md).
+> Construção documentada passo a passo no [diário de bordo](docs/05_diario_de_bordo.md).
+
+## Painel Power BI
+
+**[▶ Abrir o painel interativo](https://app.powerbi.com/view?r=eyJrIjoiNGJjZTVmNTYtMTEzZC00YWIwLTg2NzYtYTg0OTM4ZmU2YTNkIiwidCI6IjgzOWQ5ZjNiLWUxYzMtNGFiMy05Y2U3LTZmOTQzMjkwMTQ4MiJ9)** (link público, sem login)
+
+| Página | Pergunta que responde |
+|---|---|
+| **Carteira** | Quanto há a receber, quanto está vencido, há quanto tempo e qual a provisão (PDD)? |
+| **Safras** | As vendas de cada ano estão se comportando melhor ou pior na mesma idade (ever 90)? |
+| **Recebimento** | Quanto estava previsto, quanto entrou e quanto deve entrar nos próximos meses? |
+| **Mercado CRI** | Como evoluem saldo, atraso e spread dos CRIs, e como a carteira se compara aos lastros do mercado? |
+| **Captação** | Quanto custa hoje captar via CRI sênior (IPCA+ e CDI+)? |
+
+> Dados da carteira são **ilustrativos** (carteira sintética). Dados de CRI (CVM) e de indicadores (Banco Central) são públicos e reais. Projeto independente de estudo, sem vínculo com a MRV&CO.
 
 ## Arquitetura
 
@@ -41,7 +55,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 - [ ] Modelagem da curva de recebimento (Python)
 - [ ] Comparação de captações (Excel) — 🔄 em andamento
 - [ ] Power Pivot: modelo de dados, DAX e tabelas dinâmicas da carteira — 🔄 em andamento
-- [ ] Painéis Power BI (carteira e CRIs)
+- [x] Painel Power BI publicado (5 páginas)
 - [ ] Testes de qualidade e automação
 - [ ] Relatório de achados
 

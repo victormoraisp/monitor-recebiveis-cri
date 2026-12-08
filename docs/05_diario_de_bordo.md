@@ -938,3 +938,7 @@ Saldo total por mês (`gold.vw_painel_cri`, R$ bi): estável entre 114 e 138 em 
 - Medida `% Over 90 Lastro = DIVIDE(SUM(nao_pagos_over90), SUM(carteira_total))`.
 - **Ocorrência:** a linha constante com `fx = [% Over 90]` mostrou **1,62%** em vez de 2,50% — a medida sofria filtro de contexto no visual.
 - **Correção:** medida `% Over 90 Carteira Total = CALCULATE([% Over 90], REMOVEFILTERS('gold vw_aging_carteira'))` → linha em 2,50%. Ponto para revisão futura: conferir na Exibição de Modelo se há relação criada automaticamente entre tabelas da gold.
+
+**Publicação:** relatório publicado no Power BI Service e link público gerado em **Arquivo → Incorporar → Publicar na Web (público)**. Link adicionado ao README. Página Captação mantida com tabela de referência + texto explicativo.
+
+✅ Passo concluído: painel Power BI com 5 páginas (Carteira, Safras, Recebimento, Mercado CRI, Captação) e página de explicação.
