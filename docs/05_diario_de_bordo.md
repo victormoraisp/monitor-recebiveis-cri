@@ -769,3 +769,9 @@ Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 fai
 **Ocorrência:** o roteiro de conexão listou as 7 visões gold para marcar no Navegador do Power BI sem verificar como o conector exibe cada tipo de objeto. O conector PostgreSQL do Power BI **não lista materialized views** — `vw_inadimplencia_safra`, `vw_curva_recebimento` e `vw_painel_cri` não apareceriam.
 
 **Correção (D49):** as materialized views passam a se chamar `gold.mv_*` e cada uma ganha uma view comum `gold.vw_*` (`select * from gold.mv_*`) com o nome original. Power BI e consultas continuam usando `vw_*`; o pipeline atualiza as `mv_*`. Script testado em três situações: atualização a partir da versão anterior, reexecução e banco vazio.
+
+**Conexão Power BI → Supabase (PostgreSQL, modo Importar, Session pooler):**
+
+- Erro: `O certificado remoto é inválido, de acordo com o procedimento de validação` — o certificado do Supabase é emitido por uma autoridade própria, que o Windows não reconhece.
+- Solução: baixar o certificado em **Database → Settings → SSL Configuration → Download certificate** e instalar em **Usuário Atual → Autoridades de Certificação Raiz Confiáveis**; reabrir o Power BI. (Na 1ª tentativa o repositório foi escolhido automaticamente e o erro continuou.)
+- Resultado: Navegador aberto com as visões da gold.
