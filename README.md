@@ -16,6 +16,18 @@ Projeto de dados que simula a rotina de uma área de **Operações Financeiras**
 | **Mercado CRI** | Como evoluem saldo, atraso e spread dos CRIs, e como a carteira se compara aos lastros do mercado? |
 | **Captação** | Quanto custa hoje captar via CRI sênior (IPCA+ e CDI+)? |
 
+### Telas
+
+| Carteira | Safras |
+|---|---|
+| ![Carteira](docs/img/01_carteira.png) | ![Safras](docs/img/02_safras.png) |
+| **Recebimento** | **Mercado CRI** |
+| ![Recebimento](docs/img/03_recebimento.png) | ![Mercado CRI](docs/img/04_mercado_cri.png) |
+| **Captação** | |
+| ![Captação](docs/img/05_captacao.png) | |
+
+Tema e planos de fundo do painel: [`powerbi/design/`](powerbi/design/).
+
 > Dados da carteira são **ilustrativos** (carteira sintética). Dados de CRI (CVM) e de indicadores (Banco Central) são públicos e reais. Projeto independente de estudo, sem vínculo com a MRV&CO.
 
 ## Arquitetura
@@ -87,7 +99,7 @@ Carteira sint.  ─┘         gold    → dados para análise           Relató
 ├── tests/             # testes de qualidade de dados
 ├── notebooks/         # análises exploratórias
 ├── excel/             # comparacao_captacoes.xlsx, carteira_power_pivot.xlsx, power_pivot.md
-├── powerbi/           # arquivos .pbix
+├── powerbi/           # monitor_recebiveis.pbix, design/ (tema e fundos)
 ├── relatorios/        # relatório de achados
 └── data/              # arquivos locais (ignorado no git)
 ```
