@@ -780,3 +780,10 @@ Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 fai
 
 - Solução: **Opções → Arquivo atual → Carregamento de Dados → Carregamento paralelo de tabelas: Um** e **Global → Carregamento de Dados → Número máximo de avaliações simultâneas: 2** (D50).
 - Resultado: as 7 visões carregadas.
+
+**Página Carteira** (`powerbi/monitor_recebiveis.pbix`):
+
+- Formatos: colunas `pct_*` e `taxa_distrato` como porcentagem; valores em R$.
+- Gráfico de colunas: saldo vencido e PDD por faixa de atraso (sem "a vencer"), faixas ordenadas por `ordem_faixa`.
+- Medidas DAX em `gold vw_aging_carteira`: `Saldo Aberto`, `Saldo Vencido` (CALCULATE, faixa ≠ a vencer), `% Vencido`, `Saldo Over 90` (CALCULATE, ordem_faixa ≥ 4), `% Over 90`, `PDD`, `% PDD`.
+- Cartões trocados de colunas da `vw_kpis_carteira` para as medidas: assim respondem às segmentações de UF e fase da obra (D51). Distrato segue com o total da carteira.
