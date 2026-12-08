@@ -7,6 +7,15 @@
 --   gold.vw_referencia_captacao  (view)              custo de captação via CRI sênior x CDI/IPCA atuais
 -- =============================================================
 
+-- 0) Meses com entrega completa (D54) ---------------------------------
+-- Mês de referência recente pode ter só parte dos informes entregues (ex.: 1 informe).
+-- Considera completo o mês com pelo menos 50% do maior número de informes já entregue.
+create or replace view gold.vw_cri_meses_completos as
+with n as (select data_referencia, count(*) as informes from silver.cri_informe group by 1)
+select data_referencia, informes
+from n
+where informes >= 0.5 * (select max(informes) from n);
+
 -- 1) Painel de séries ------------------------------------------------
 drop materialized view if exists gold.mv_painel_cri cascade;      -- remove também a view vw_painel_cri
 do $$ begin                                   -- versão antiga: vw_painel_cri era materialized view
@@ -35,6 +44,7 @@ select data_referencia,
        sum(valor_certificados * spread_aa) filter (where taxa_valida)
            / nullif(sum(valor_certificados) filter (where taxa_valida), 0) as spread_ponderado
 from silver.cri_serie
+where data_referencia in (select data_referencia from gold.vw_cri_meses_completos)
 group by data_referencia, classe, indexador
 with no data;
 
@@ -60,6 +70,7 @@ base as (
                     and i.creditos_natureza_economica > 20 * coalesce(s.saldo_series, 0), false) as inconsistente
     from silver.cri_informe i
     left join saldo s using (codigo_certificado, data_referencia)
+    where i.data_referencia in (select data_referencia from gold.vw_cri_meses_completos)
 )
 select data_referencia,
        count(*) filter (where not inconsistente)                              as informes,
@@ -93,7 +104,7 @@ group by data_referencia;
 -- Último mês da CVM: spread de CRI sênior (taxa válida) por indexador,
 -- convertido em custo anual com o CDI atual e o IPCA acumulado em 12 meses.
 create or replace view gold.vw_referencia_captacao as
-with ultimo as (select max(data_referencia) as ref from silver.cri_serie),
+with ultimo as (select max(data_referencia) as ref from gold.vw_cri_meses_completos),
 spreads as (
     select s.indexador,
            count(*)                                                                  as series,

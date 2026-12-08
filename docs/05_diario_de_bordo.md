@@ -808,3 +808,23 @@ Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 fai
 **Leitura:** o mesmo valor de R$ 435,12 bi repetido em vários CRIs e meses — provável total da securitizadora preenchido no campo de cada CRI. Erro de preenchimento na fonte.
 
 **Tratamento (D53):** a silver continua fiel à fonte; `gold.vw_cri_lastro` exclui informes com créditos acima de R$ 1 bi **e** de 20× o saldo dos certificados no mês, e expõe `informes_excluidos` e `creditos_excluidos` para transparência. Conferência: bloco 7 de [`sql/99_checks/08_gold.sql`](../sql/99_checks/08_gold.sql). Testado em Postgres local.
+
+**Resultado da regra no Supabase (créditos em R$ bi):**
+
+| ref. | informes | excluídos | créditos excluídos | créditos considerados |
+|---|---|---|---|---|
+| 2025-07 | 2.213 | 11 | 14,93 | 181,76 |
+| 2025-08 | 2.187 | 48 | 15.247,71 | 195,69 |
+| 2025-09 | 2.243 | 15 | 888,98 | 199,00 |
+| 2025-12 | 2.310 | 15 | 888,92 | 208,93 |
+| 2026-01 | 2.302 | 9 | 13,25 | 192,72 |
+| 2026-08 | 2.388 | 13 | 18,86 | 191,27 |
+| 2026-10 | 2.445 | 0 | — | 148,39 |
+| 2026-11 | **1** | 0 | — | 0,00 |
+
+- Os saltos de ago–dez/2025 saíram; os créditos considerados ficam entre R$ 145 e 217 bi, sem descontinuidade.
+- Correção de expectativa: eu havia estimado ~R$ 60 bi, mas esse número era a soma das **categorias** de crédito no perfil (passo 7); o campo de **total** (`creditos_natureza_economica`) é maior que a soma das categorias.
+- Fora do episódio de 2025, a regra exclui ~13 informes por mês (~R$ 19 bi) — CRIs cujo lastro declarado é mais de 20× o saldo dos certificados. Mantidos fora por consistência; ponto para revisão futura.
+- **Novo achado:** a referência 2026-11 tem só **1 informe** (entrega do mês ainda em andamento na CVM) e apareceria como queda para zero nos gráficos.
+
+**Tratamento (D54):** `gold.vw_cri_meses_completos` — mês considerado completo quando tem pelo menos 50% do maior número de informes já entregue. `vw_painel_cri`, `vw_cri_lastro` e `vw_referencia_captacao` usam só meses completos.
