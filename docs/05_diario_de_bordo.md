@@ -932,3 +932,9 @@ Saldo total por mês (`gold.vw_painel_cri`, R$ bi): estável entre 114 e 138 em 
 | *Carteira de pró-soluto (referência)* | | *0,05* | | ***2,50*** |
 
 **Leitura:** a carteira de pró-soluto (2,50% over 90) fica entre os lastros de **aquisição de imóveis** (1,68% — em geral financiamentos com alienação fiduciária do imóvel pronto) e de **incorporação** (4,75% — recebíveis de obra, mais arriscados). Aluguéis e multipropriedade quase não têm atraso. Quase metade dos informes (1.135) não preenche a natureza dos créditos ("Sem informação"); o grupo fica fora do gráfico e é citado no texto da página.
+
+**Gráfico novo na página Mercado CRI:** barras de `% Over 90 Lastro` por lastro predominante (out/2026, sem "Sem informação") com linha constante da carteira de pró-soluto.
+
+- Medida `% Over 90 Lastro = DIVIDE(SUM(nao_pagos_over90), SUM(carteira_total))`.
+- **Ocorrência:** a linha constante com `fx = [% Over 90]` mostrou **1,62%** em vez de 2,50% — a medida sofria filtro de contexto no visual.
+- **Correção:** medida `% Over 90 Carteira Total = CALCULATE([% Over 90], REMOVEFILTERS('gold vw_aging_carteira'))` → linha em 2,50%. Ponto para revisão futura: conferir na Exibição de Modelo se há relação criada automaticamente entre tabelas da gold.
