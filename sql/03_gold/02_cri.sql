@@ -4,6 +4,7 @@
 --   gold.mv_painel_cri           (materialized view) saldo, atraso e spread por mês, classe e indexador
 --   gold.vw_painel_cri           (view)              leitura da materialized view (Power BI, D49)
 --   gold.vw_cri_lastro           (view)              natureza do lastro e inadimplência (sem informes inconsistentes, D53)
+--   gold.vw_cri_inadimplencia_lastro (view)          % não pagos e over 90 por tipo de lastro predominante
 --   gold.vw_referencia_captacao  (view)              custo de captação via CRI sênior x CDI/IPCA atuais
 -- =============================================================
 
@@ -121,6 +122,60 @@ select data_referencia,
        sum(creditos_natureza_economica) filter (where inconsistente)          as creditos_excluidos
 from base
 group by data_referencia;
+
+-- 2b) Inadimplência dos lastros por tipo predominante (D58) ----------
+-- Cada informe é classificado pela categoria de crédito de maior valor.
+-- % over 90 = não pagos há mais de 90 dias / (a vencer + não pagos).
+-- Mesmas regras de qualidade da vw_cri_lastro (D53) e só meses completos (D54).
+drop view if exists gold.vw_cri_inadimplencia_lastro;
+create view gold.vw_cri_inadimplencia_lastro as
+with saldo as (
+    select codigo_certificado, data_referencia, sum(valor_certificados) as saldo_series
+    from silver.cri_serie
+    group by 1, 2
+),
+base as (
+    select i.*,
+           coalesce(i.creditos_natureza_economica > 1e9
+                    and i.creditos_natureza_economica > 20 * coalesce(s.saldo_series, 0), false) as inconsistente,
+           greatest(coalesce(i.creditos_incorporacao_imobiliaria, 0), coalesce(i.creditos_aquisicao_imoveis, 0),
+                    coalesce(i.creditos_alugueis, 0), coalesce(i.creditos_loteamento, 0),
+                    coalesce(i.creditos_home_equity, 0), coalesce(i.creditos_multipropriedade, 0),
+                    coalesce(i.creditos_outros, 0)) as maior_categoria
+    from silver.cri_informe i
+    left join saldo s using (codigo_certificado, data_referencia)
+    where i.data_referencia in (select data_referencia from gold.vw_cri_meses_completos)
+),
+classificado as (
+    select *,
+           case
+               when maior_categoria = 0                                             then 'Sem informação'
+               when coalesce(creditos_incorporacao_imobiliaria, 0) = maior_categoria then 'Incorporação'
+               when coalesce(creditos_aquisicao_imoveis, 0) = maior_categoria        then 'Aquisição de imóveis'
+               when coalesce(creditos_alugueis, 0) = maior_categoria                 then 'Aluguéis'
+               when coalesce(creditos_loteamento, 0) = maior_categoria               then 'Loteamento'
+               when coalesce(creditos_home_equity, 0) = maior_categoria              then 'Home equity'
+               when coalesce(creditos_multipropriedade, 0) = maior_categoria         then 'Multipropriedade'
+               else 'Outros'
+           end as lastro_predominante,
+           coalesce(nao_pagos_91a120dias, 0) + coalesce(nao_pagos_121a150dias, 0)
+             + coalesce(nao_pagos_151a180dias, 0) + coalesce(nao_pagos_181a360dias, 0)
+             + coalesce(nao_pagos_acima361dias, 0) as nao_pagos_over90
+    from base
+    where not inconsistente
+)
+select data_referencia,
+       lastro_predominante,
+       count(*)                                                       as informes,
+       sum(coalesce(a_vencer, 0) + coalesce(nao_pagos, 0))            as carteira_total,
+       sum(coalesce(nao_pagos, 0))                                    as nao_pagos,
+       sum(nao_pagos_over90)                                          as nao_pagos_over90,
+       round(sum(coalesce(nao_pagos, 0))
+             / nullif(sum(coalesce(a_vencer, 0) + coalesce(nao_pagos, 0)), 0), 6) as pct_nao_pagos,
+       round(sum(nao_pagos_over90)
+             / nullif(sum(coalesce(a_vencer, 0) + coalesce(nao_pagos, 0)), 0), 6) as pct_over90
+from classificado
+group by data_referencia, lastro_predominante;
 
 -- 3) Referência de custo de captação ---------------------------------
 -- Último mês da CVM: spread de CRI sênior (taxa válida) por indexador,

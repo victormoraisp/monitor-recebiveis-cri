@@ -172,6 +172,7 @@ Parcelas da bronze mais:
 | `gold.vw_curva_recebimento` | mês | `tipo` (realizado/projetado), `valor_previsto`, `valor_recebido` (em dia/atraso/antecipado), `valor_a_vencer`, `valor_projetado`, `taxa_recebimento` |
 | `gold.vw_painel_cri` | mês × classe × indexador | `series`, `saldo`, `saldo_em_atraso`, `pct_saldo_em_atraso`, `spread_mediano`, `spread_p25`, `spread_p75`, `spread_ponderado` |
 | `gold.vw_cri_lastro` | mês | créditos por natureza, `a_vencer`, `nao_pagos`, `pct_nao_pagos`, faixas de não pagos, `pre_pagamentos` |
+| `gold.vw_cri_inadimplencia_lastro` | mês × lastro predominante | `informes`, `carteira_total`, `nao_pagos`, `nao_pagos_over90`, `pct_nao_pagos`, `pct_over90` |
 | `gold.vw_referencia_captacao` | indexador (IPCA, CDI) | `spread_p25/mediano/p75` de CRI sênior, `indexador_aa`, `custo_total_aa_mediano` |
 | `gold.premissa_pdd` | faixa de atraso | `pct_pdd` |
 

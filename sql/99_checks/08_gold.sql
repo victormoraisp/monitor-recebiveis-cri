@@ -56,3 +56,14 @@ select data_referencia, sum(series_excluidas) as series_excluidas,
 from gold.vw_painel_cri
 group by 1
 order by 1;
+
+-- 9) Over 90 dos lastros de CRI por tipo (último mês completo) x carteira própria
+select l.lastro_predominante, l.informes,
+       round(l.carteira_total / 1e9, 1)  as carteira_bi,
+       round(100 * l.pct_nao_pagos, 2)   as pct_nao_pagos,
+       round(100 * l.pct_over90, 2)      as pct_over90,
+       round(100 * k.pct_over90, 2)      as pct_over90_carteira_propria
+from gold.vw_cri_inadimplencia_lastro l
+cross join gold.vw_kpis_carteira k
+where l.data_referencia = (select max(data_referencia) from gold.vw_cri_inadimplencia_lastro)
+order by l.carteira_total desc;

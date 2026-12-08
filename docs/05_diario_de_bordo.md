@@ -912,3 +912,7 @@ Saldo total por mês (`gold.vw_painel_cri`, R$ bi): estável entre 114 e 138 em 
 
 - Saldo do mercado agora cresce de forma contínua (114 → 174 bi), sem os saltos.
 - **Ponto em aberto:** o saldo em atraso ainda oscila em meses isolados (ex.: 18,8 bi em dez/2025 e 8,8 bi em jan/2026) e sobe para ~17 bi em set–out/2026. Pode ser série grande entrando e saindo do status "em atraso" (comportamento real) ou preenchimento residual abaixo dos limites da regra. Mantido como está e sinalizado no texto da página; candidato a revisão futura.
+
+**Página Mercado CRI — revisão de valor:** a composição do lastro (com "Outros" como maior fatia) não responde a nenhuma pergunta da área. Ajustes de visual também registrados: eixos Y com valores; hierarquia de datas mantida no gráfico de atraso (trimestre/ano suaviza a oscilação mensal); no lastro, a agregação anual somava saldos de 12 meses (estoque) — evitado.
+
+**Nova visão (D58):** `gold.vw_cri_inadimplencia_lastro` — cada informe classificado pelo **lastro predominante** (categoria de crédito de maior valor) e cálculo de `% não pagos` e `% over 90` (não pagos há mais de 90 dias ÷ a vencer + não pagos), com as regras D53 e D54. Objetivo: comparar a carteira de pró-soluto (% over 90 de 2,50%) com os lastros de CRI de **incorporação** e **aquisição de imóveis**, os mais parecidos com o pró-soluto. Conferência: bloco 9 de [`sql/99_checks/08_gold.sql`](../sql/99_checks/08_gold.sql). Testado em Postgres local (incluindo correção de nome de coluna ambíguo com `silver.cri_informe.tipo_lastro`).
