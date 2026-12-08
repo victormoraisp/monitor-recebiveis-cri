@@ -823,8 +823,17 @@ Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 fai
 | 2026-11 | **1** | 0 | — | 0,00 |
 
 - Os saltos de ago–dez/2025 saíram; os créditos considerados ficam entre R$ 145 e 217 bi, sem descontinuidade.
-- Correção de expectativa: eu havia estimado ~R$ 60 bi, mas esse número era a soma das **categorias** de crédito no perfil (passo 7); o campo de **total** (`creditos_natureza_economica`) é maior que a soma das categorias.
+- Correção de expectativa: eu havia estimado ~R$ 60 bi com base no perfil do passo 7 (ver correção abaixo).
 - Fora do episódio de 2025, a regra exclui ~13 informes por mês (~R$ 19 bi) — CRIs cujo lastro declarado é mais de 20× o saldo dos certificados. Mantidos fora por consistência; ponto para revisão futura.
 - **Novo achado:** a referência 2026-11 tem só **1 informe** (entrega do mês ainda em andamento na CVM) e apareceria como queda para zero nos gráficos.
 
 **Tratamento (D54):** `gold.vw_cri_meses_completos` — mês considerado completo quando tem pelo menos 50% do maior número de informes já entregue. `vw_painel_cri`, `vw_cri_lastro` e `vw_referencia_captacao` usam só meses completos.
+
+**Conferência total × categorias (gold.vw_cri_lastro, R$ bi):**
+
+| ref. | total | soma das categorias | outros | aquisição de imóveis |
+|---|---|---|---|---|
+| 2025-10 | 202,58 | 202,63 | 113,86 | 33,70 |
+| 2026-10 | 148,39 | 148,39 | 45,65 | 41,80 |
+
+**Correção de registro:** o total **é igual** à soma das categorias — a explicação anotada antes ("total maior que a soma das categorias") estava errada. A diferença em relação aos ~R$ 62 bi do perfil do passo 7 vem de outro motivo: aquele perfil usou a referência out/2026 quando a CVM ainda não tinha recebido todos os informes do mês (mesmo fenômeno que levou à D54). Pela mesma razão, a leitura "aquisição de imóveis ≈ 59% do lastro" do passo 7 não vale: com o mês completo, aquisição de imóveis é ~28% e "outros" ~31% (out/2026).
