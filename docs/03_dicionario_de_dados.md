@@ -175,4 +175,4 @@ Parcelas da bronze mais:
 | `gold.vw_referencia_captacao` | indexador (IPCA, CDI) | `spread_p25/mediano/p75` de CRI sênior, `indexador_aa`, `custo_total_aa_mediano` |
 | `gold.premissa_pdd` | faixa de atraso | `pct_pdd` |
 
-**Atualização:** `select gold.atualizar();` (ou `python -m src.pipeline gold`).
+**Atualização:** `select gold.atualizar();` (ou `python -m src.pipeline gold`). As três visões pesadas são materialized views `gold.mv_*`, lidas pelas views `gold.vw_*` de mesmo nome (D49).

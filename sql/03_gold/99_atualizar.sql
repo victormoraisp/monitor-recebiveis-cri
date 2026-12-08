@@ -9,13 +9,13 @@ language plpgsql
 set search_path = ''
 as $$
 begin
-    refresh materialized view gold.vw_inadimplencia_safra;
-    refresh materialized view gold.vw_curva_recebimento;
-    refresh materialized view gold.vw_painel_cri;
+    refresh materialized view gold.mv_inadimplencia_safra;
+    refresh materialized view gold.mv_curva_recebimento;
+    refresh materialized view gold.mv_painel_cri;
     return jsonb_build_object(
-        'vw_inadimplencia_safra', (select count(*) from gold.vw_inadimplencia_safra),
-        'vw_curva_recebimento',   (select count(*) from gold.vw_curva_recebimento),
-        'vw_painel_cri',          (select count(*) from gold.vw_painel_cri));
+        'mv_inadimplencia_safra', (select count(*) from gold.mv_inadimplencia_safra),
+        'mv_curva_recebimento',   (select count(*) from gold.mv_curva_recebimento),
+        'mv_painel_cri',          (select count(*) from gold.mv_painel_cri));
 end;
 $$;
 

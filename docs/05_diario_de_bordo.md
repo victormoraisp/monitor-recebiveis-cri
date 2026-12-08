@@ -763,3 +763,9 @@ Testado em Postgres local: 239.880 parcelas, 5.000 contratos, 4.017 datas, 7 fai
 **Exportação no computador local:** `python -m src.excel.exportar_base_powerpivot` → fParcelas 239.820 · dContratos 5.000 · dFaixa 7 · dCalendario 4.017.
 
 **Status:** montagem do modelo no Excel adiada a pedido (ver Pendências no README).
+
+## 08/12/2026 — Passo 13: Power BI
+
+**Ocorrência:** o roteiro de conexão listou as 7 visões gold para marcar no Navegador do Power BI sem verificar como o conector exibe cada tipo de objeto. O conector PostgreSQL do Power BI **não lista materialized views** — `vw_inadimplencia_safra`, `vw_curva_recebimento` e `vw_painel_cri` não apareceriam.
+
+**Correção (D49):** as materialized views passam a se chamar `gold.mv_*` e cada uma ganha uma view comum `gold.vw_*` (`select * from gold.mv_*`) com o nome original. Power BI e consultas continuam usando `vw_*`; o pipeline atualiza as `mv_*`. Script testado em três situações: atualização a partir da versão anterior, reexecução e banco vazio.

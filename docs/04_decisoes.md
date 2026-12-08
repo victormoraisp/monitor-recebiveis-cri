@@ -50,3 +50,4 @@
 | D46 | 07/12/2026 | Cenários por aproximação de primeira ordem (indexador × spread + carregamento de custos do caso-base) | Tabelas de dados do Excel não funcionam em arquivo gerado; aproximação documentada e suficiente para mostrar a virada entre estruturas |
 | D47 | 07/12/2026 | Power Pivot montado no Excel a partir de CSVs exportados (modelo estrela), com roteiro e medidas documentados | O modelo de dados não é gerável por script; importação via Power Query + relacionamentos + DAX é o fluxo real da ferramenta |
 | D48 | 07/12/2026 | Duas relações com o calendário (vencimento ativa, pagamento inativa) | Previsto por vencimento e recebido por pagamento no mesmo eixo de tempo, com `USERELATIONSHIP` |
+| D49 | 08/12/2026 | Materialized views com prefixo `mv_` e views comuns `vw_` por cima | O Navegador do Power BI (PostgreSQL) não exibe materialized views; os nomes `vw_*` continuam valendo para todo o consumo |

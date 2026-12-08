@@ -3,8 +3,10 @@
 -- Camada gold da carteira de pró-soluto.
 --   gold.vw_aging_carteira         (view)              aging + PDD por empreendimento
 --   gold.vw_kpis_carteira          (view)              indicadores-resumo da data-base
---   gold.vw_inadimplencia_safra    (materialized view) curva de safra: % over 90 por mês de vida
---   gold.vw_curva_recebimento      (materialized view) previsto x recebido x projetado por mês
+--   gold.mv_inadimplencia_safra    (materialized view) curva de safra: % over 90 por mês de vida
+--   gold.mv_curva_recebimento      (materialized view) previsto x recebido x projetado por mês
+--   gold.vw_inadimplencia_safra / gold.vw_curva_recebimento: views comuns sobre as materialized views
+--     (o conector PostgreSQL do Power BI não lista materialized views; ver D49)
 -- As materialized views são recriadas por este script e preenchidas por gold.atualizar().
 -- =============================================================
 
@@ -81,8 +83,14 @@ from p, c, a;
 -- foi paga nem cancelada (distrato) até M. Base: pró-soluto originado da safra.
 --   pct_over90 : estoque em atraso > 90 dias no mês (sobe e desce com curas e distratos)
 --   pct_ever90 : acumulado de parcelas que já passaram de 90 dias (curva de safra clássica, só sobe)
-drop materialized view if exists gold.vw_inadimplencia_safra;
-create materialized view gold.vw_inadimplencia_safra as
+drop materialized view if exists gold.mv_inadimplencia_safra cascade;      -- remove também a view vw_inadimplencia_safra
+do $$ begin                                   -- versão antiga: vw_inadimplencia_safra era materialized view
+    if exists (select 1 from pg_matviews where schemaname = 'gold' and matviewname = 'vw_inadimplencia_safra') then
+        execute 'drop materialized view gold.vw_inadimplencia_safra cascade';
+    end if;
+end $$;
+drop view if exists gold.vw_inadimplencia_safra;
+create materialized view gold.mv_inadimplencia_safra as
 with params as (select max(data_base) as data_base from silver.carteira_contratos),
 safras as (
     select safra, sum(valor_pro_soluto) as valor_safra, count(*) as contratos
@@ -128,14 +136,22 @@ from grade g
 left join over90 o using (safra, fim_mes)
 with no data;
 
-create index if not exists ix_vw_inad_safra on gold.vw_inadimplencia_safra (safra, meses_de_vida);
+create index if not exists ix_mv_inad_safra on gold.mv_inadimplencia_safra (safra, meses_de_vida);
+
+create view gold.vw_inadimplencia_safra as select * from gold.mv_inadimplencia_safra;
 
 -- 4) Curva de recebimento --------------------------------------------
 -- Até a data-base: previsto (vencimentos) x recebido (pagamentos).
 -- Depois: projetado = a vencer x taxa histórica de recebimento das parcelas
 -- vencidas há mais de 180 dias (já "maduras").
-drop materialized view if exists gold.vw_curva_recebimento;
-create materialized view gold.vw_curva_recebimento as
+drop materialized view if exists gold.mv_curva_recebimento cascade;      -- remove também a view vw_curva_recebimento
+do $$ begin                                   -- versão antiga: vw_curva_recebimento era materialized view
+    if exists (select 1 from pg_matviews where schemaname = 'gold' and matviewname = 'vw_curva_recebimento') then
+        execute 'drop materialized view gold.vw_curva_recebimento cascade';
+    end if;
+end $$;
+drop view if exists gold.vw_curva_recebimento;
+create materialized view gold.mv_curva_recebimento as
 with params as (select max(data_base) as data_base from silver.carteira_parcelas),
 taxa as (
     select round(sum(p.valor_corrigido) filter (where p.status in ('paga', 'paga_em_atraso', 'antecipada'))
@@ -186,4 +202,6 @@ left join recebido r using (mes)
 left join a_vencer a using (mes)
 with no data;
 
-create index if not exists ix_vw_curva_mes on gold.vw_curva_recebimento (mes);
+create index if not exists ix_mv_curva_mes on gold.mv_curva_recebimento (mes);
+
+create view gold.vw_curva_recebimento as select * from gold.mv_curva_recebimento;

@@ -1,14 +1,21 @@
 -- =============================================================
 -- 02_cri.sql
 -- Camada gold do mercado de CRI e da referência de custo de captação.
---   gold.vw_painel_cri           (materialized view) saldo, atraso e spread por mês, classe e indexador
+--   gold.mv_painel_cri           (materialized view) saldo, atraso e spread por mês, classe e indexador
+--   gold.vw_painel_cri           (view)              leitura da materialized view (Power BI, D49)
 --   gold.vw_cri_lastro           (view)              natureza do lastro e inadimplência da carteira dos CRIs
 --   gold.vw_referencia_captacao  (view)              custo de captação via CRI sênior x CDI/IPCA atuais
 -- =============================================================
 
 -- 1) Painel de séries ------------------------------------------------
-drop materialized view if exists gold.vw_painel_cri cascade;
-create materialized view gold.vw_painel_cri as
+drop materialized view if exists gold.mv_painel_cri cascade;      -- remove também a view vw_painel_cri
+do $$ begin                                   -- versão antiga: vw_painel_cri era materialized view
+    if exists (select 1 from pg_matviews where schemaname = 'gold' and matviewname = 'vw_painel_cri') then
+        execute 'drop materialized view gold.vw_painel_cri cascade';
+    end if;
+end $$;
+drop view if exists gold.vw_painel_cri;
+create materialized view gold.mv_painel_cri as
 select data_referencia,
        classe,
        indexador,
@@ -31,7 +38,9 @@ from silver.cri_serie
 group by data_referencia, classe, indexador
 with no data;
 
-create index if not exists ix_vw_painel_cri on gold.vw_painel_cri (data_referencia, classe, indexador);
+create index if not exists ix_mv_painel_cri on gold.mv_painel_cri (data_referencia, classe, indexador);
+
+create view gold.vw_painel_cri as select * from gold.mv_painel_cri;
 
 -- 2) Lastro e inadimplência da carteira dos CRIs ---------------------
 create or replace view gold.vw_cri_lastro as
