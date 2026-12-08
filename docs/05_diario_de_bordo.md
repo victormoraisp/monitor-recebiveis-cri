@@ -856,3 +856,17 @@ Linha de total desligada (somar spreads não tem significado).
 | CRI CDI+ | 18,74% | 13,49% | 4,48% | −10,8 | 3 |
 
 Diferença entre a mais cara e a mais barata: 338 bps a.a. Na aba Cenários, a dívida bancária só passa a ser a mais barata com CDI em 10–11,5% e IPCA a partir de 4–6%.
+
+**Refinamento das páginas (textos explicativos):** cada página ganha título, subtítulo "Posição em 31/10/2026 · dados ilustrativos (carteira sintética)", caixa "O que esta página mostra" (indicadores, gráficos, filtros, premissas) e rodapé "Projeto independente de estudo, sem vínculo com a MRV&CO".
+
+**Correção da curva de safra no Power BI:** com `safra_ano` na legenda, as idades mais altas de cada ano reuniam só as primeiras safras mensais (ex.: aos 68 meses, só jan/2021), gerando picos e quedas — impossíveis numa métrica acumulada como o ever 90. A medida `% Ever 90 Safra` passou a exibir o ponto apenas quando **todas** as safras mensais do ano já atingiram a idade (D55). 1ª tentativa com corte de 50% ainda deixava quedas no fim das curvas; com 100%, as curvas ficam monótonas e terminam na última idade observada por completo (2021: 58 meses; 2022: 46; 2023: 34; 2024: 22).
+
+```dax
+% Ever 90 Safra =
+VAR SafrasNoAno = CALCULATE(DISTINCTCOUNT('gold vw_inadimplencia_safra'[safra]),
+                            REMOVEFILTERS('gold vw_inadimplencia_safra'[meses_de_vida]))
+VAR SafrasNaIdade = DISTINCTCOUNT('gold vw_inadimplencia_safra'[safra])
+RETURN IF(SafrasNaIdade >= 1 * SafrasNoAno,
+          DIVIDE(SUM('gold vw_inadimplencia_safra'[saldo_ever90]),
+                 SUM('gold vw_inadimplencia_safra'[valor_safra])))
+```
